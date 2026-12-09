@@ -1,0 +1,134 @@
+{
+ "environment": {
+  "python": "3.12.16",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "cpu_count": 14,
+  "cpu_affinity": null,
+  "httpx": "0.29.0"
+ },
+ "arms": {
+  "stub": [
+   "stub",
+   {}
+  ]
+ },
+ "config": {
+  "runtime": "build/runtime/product/inference/runtimes/router",
+  "out": "/tmp/claude-501/pin-test",
+  "arms": "stub",
+  "passes": "1",
+  "seconds": "3.0",
+  "ramp": "2.0",
+  "c1k": "8",
+  "c4k": "",
+  "c1k_pinned": "16,24",
+  "server_args": "--device cpu --dtype float32 --allow-slow-kernels",
+  "startup_timeout": "1500.0",
+  "budget_seconds": "0.0",
+  "profile_arm": "None",
+  "httpx_check": "0"
+ },
+ "servers": {
+  "stub": {
+   "startup_s": 4.1,
+   "warm": {
+    "first_request_ms": {
+     "n": 96,
+     "p50": 4.26,
+     "p90": 4.55,
+     "p99": 5.15,
+     "max": 14.29,
+     "mean": 4.37
+    },
+    "errors": 0
+   },
+   "dead": null,
+   "head_loads_while_measuring": 0,
+   "graph_captures_while_serving": 0
+  }
+ },
+ "pooled": {
+  "by_point": {
+   "stub/1k/c8": {
+    "latency_ms": {
+     "n": 5617,
+     "p50": 4.26,
+     "p90": 5.14,
+     "p99": 5.88,
+     "max": 7.43,
+     "mean": 4.26
+    },
+    "p99_ci95": [
+     5.8,
+     5.9
+    ],
+    "rps_per_pass": [
+     1872.33
+    ],
+    "p99_per_pass": [
+     5.88
+    ]
+   },
+   "stub/1k-pinned/c16": {
+    "latency_ms": {
+     "n": 5658,
+     "p50": 6.46,
+     "p90": 8.83,
+     "p99": 30.08,
+     "max": 1888.54,
+     "mean": 8.01
+    },
+    "p99_ci95": [
+     23.8,
+     35.4
+    ],
+    "rps_per_pass": [
+     1885.67
+    ],
+    "p99_per_pass": [
+     30.08
+    ]
+   },
+   "stub/1k-pinned/c24": {
+    "latency_ms": {
+     "n": 5565,
+     "p50": 6.53,
+     "p90": 8.93,
+     "p99": 34.74,
+     "max": 982.39,
+     "mean": 9.21
+    },
+    "p99_ci95": [
+     26.5,
+     45.0
+    ],
+    "rps_per_pass": [
+     1852.0
+    ],
+    "p99_per_pass": [
+     34.74
+    ]
+   }
+  },
+  "max_concurrency_p99_within": {
+   "300ms": {
+    "stub": {
+     "max_concurrency": 8,
+     "all_measured_levels_passed": true,
+     "levels": [
+      8
+     ]
+    }
+   },
+   "170ms": {
+    "stub": {
+     "max_concurrency": 8,
+     "all_measured_levels_passed": true,
+     "levels": [
+      8
+     ]
+    }
+   }
+  }
+ }
+}

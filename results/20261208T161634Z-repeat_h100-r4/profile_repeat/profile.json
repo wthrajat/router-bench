@@ -1,0 +1,278 @@
+{
+ "variants": [
+  "baseline",
+  "nomask+lastlayer+fusedconv+graphs",
+  "nomask+lastlayer+flaconv+graphs"
+ ],
+ "rounds": 20,
+ "launch_probe": {
+  "us_per_launch_torch_add": 3.86008066666695
+ },
+ "shapes": {
+  "1x120": {
+   "width": 128,
+   "variants": {
+    "baseline": {
+     "first_call_ms": 850.6731519999988,
+     "rel_l2_vs_first_variant": 0.0,
+     "rel_l2_fresh_input_vs_first_variant": 0.0,
+     "median_ms": 14.456795500002784,
+     "p10_ms": 14.250896000007174,
+     "p90_ms": 14.680257000009078,
+     "min_ms": 14.196701000003031,
+     "energy": {
+      "joules_per_call": 2.3503879310344824,
+      "avg_power_w": 160.44409115073674,
+      "calls": 348,
+      "seconds": 5.097944050999999,
+      "source": "nvml_energy_counter"
+     }
+    },
+    "nomask+lastlayer+fusedconv+graphs": {
+     "first_call_ms": 182.71720900000332,
+     "rel_l2_vs_first_variant": 0.0,
+     "rel_l2_fresh_input_vs_first_variant": 8.278921781446763e-05,
+     "median_ms": 2.5041675000068153,
+     "p10_ms": 2.450511999995797,
+     "p90_ms": 2.518246000008162,
+     "min_ms": 2.440161999999191,
+     "energy": {
+      "joules_per_call": 0.7546707932141219,
+      "avg_power_w": 311.73595925746474,
+      "calls": 2181,
+      "seconds": 5.279907405999992,
+      "source": "nvml_energy_counter"
+     }
+    },
+    "nomask+lastlayer+flaconv+graphs": {
+     "first_call_ms": 106.23603700000217,
+     "rel_l2_vs_first_variant": 0.013541624796092916,
+     "rel_l2_fresh_input_vs_first_variant": 0.013624941094061338,
+     "median_ms": 2.4610959999975535,
+     "p10_ms": 2.443917999997325,
+     "p90_ms": 2.5180939999955854,
+     "min_ms": 2.4382209999913584,
+     "energy": {
+      "joules_per_call": 0.7584342647732478,
+      "avg_power_w": 312.62160389990316,
+      "calls": 2183,
+      "seconds": 5.296057531999992,
+      "source": "nvml_energy_counter"
+     }
+    }
+   }
+  },
+  "1x1000": {
+   "width": 1024,
+   "variants": {
+    "baseline": {
+     "first_call_ms": 99.71635899999853,
+     "rel_l2_vs_first_variant": 0.0,
+     "rel_l2_fresh_input_vs_first_variant": 0.0,
+     "median_ms": 14.58926700000518,
+     "p10_ms": 14.309861000000978,
+     "p90_ms": 15.233379999997965,
+     "min_ms": 14.270455000001903,
+     "energy": {
+      "joules_per_call": 4.435805309734514,
+      "avg_power_w": 295.0242269422805,
+      "calls": 339,
+      "seconds": 5.096998357000004,
+      "source": "nvml_energy_counter"
+     }
+    },
+    "nomask+lastlayer+fusedconv+graphs": {
+     "first_call_ms": 188.95077599999865,
+     "rel_l2_vs_first_variant": 5.503855483115306e-06,
+     "rel_l2_fresh_input_vs_first_variant": 0.0,
+     "median_ms": 5.104269500009195,
+     "p10_ms": 5.06547300000193,
+     "p90_ms": 5.132349999996677,
+     "min_ms": 5.063161999999011,
+     "energy": {
+      "joules_per_call": 2.856642086330935,
+      "avg_power_w": 567.2434705454892,
+      "calls": 1112,
+      "seconds": 5.600039780000003,
+      "source": "nvml_energy_counter"
+     }
+    },
+    "nomask+lastlayer+flaconv+graphs": {
+     "first_call_ms": 58.86532800001021,
+     "rel_l2_vs_first_variant": 0.01100354169410894,
+     "rel_l2_fresh_input_vs_first_variant": 0.01306777736380133,
+     "median_ms": 5.143364499993197,
+     "p10_ms": 5.126801999992381,
+     "p90_ms": 5.192266999998196,
+     "min_ms": 5.110252999998011,
+     "energy": {
+      "joules_per_call": 2.930970961887477,
+      "avg_power_w": 577.4892092287463,
+      "calls": 1102,
+      "seconds": 5.593056888999996,
+      "source": "nvml_energy_counter"
+     }
+    }
+   }
+  },
+  "1x4000": {
+   "width": 4032,
+   "variants": {
+    "baseline": {
+     "first_call_ms": 120.15400100000306,
+     "rel_l2_vs_first_variant": 0.0,
+     "rel_l2_fresh_input_vs_first_variant": 0.0,
+     "median_ms": 25.595366499999272,
+     "p10_ms": 25.505692999999496,
+     "p90_ms": 25.714863000004584,
+     "min_ms": 25.470513000001915,
+     "energy": {
+      "joules_per_call": 15.082335,
+      "avg_power_w": 592.7089710501665,
+      "calls": 200,
+      "seconds": 5.089288584000002,
+      "source": "nvml_energy_counter"
+     }
+    },
+    "nomask+lastlayer+fusedconv+graphs": {
+     "first_call_ms": 167.40996000000052,
+     "rel_l2_vs_first_variant": 8.972557177888766e-05,
+     "rel_l2_fresh_input_vs_first_variant": 0.0,
+     "median_ms": 17.550916500006508,
+     "p10_ms": 17.4468130000065,
+     "p90_ms": 17.56763500000602,
+     "min_ms": 17.4338989999967,
+     "energy": {
+      "joules_per_call": 11.642498371335504,
+      "avg_power_w": 674.719238933079,
+      "calls": 307,
+      "seconds": 5.2973841470000025,
+      "source": "nvml_energy_counter"
+     }
+    },
+    "nomask+lastlayer+flaconv+graphs": {
+     "first_call_ms": 85.44899599999667,
+     "rel_l2_vs_first_variant": 0.015572453307871154,
+     "rel_l2_fresh_input_vs_first_variant": 0.014281150170424523,
+     "median_ms": 17.773942999994574,
+     "p10_ms": 17.747021999994672,
+     "p90_ms": 17.88857900000096,
+     "min_ms": 17.73302099999796,
+     "energy": {
+      "joules_per_call": 11.94723588039867,
+      "avg_power_w": 679.8006824394547,
+      "calls": 301,
+      "seconds": 5.289959385000003,
+      "source": "nvml_energy_counter"
+     }
+    }
+   }
+  },
+  "8x1000": {
+   "width": 1024,
+   "variants": {
+    "baseline": {
+     "first_call_ms": 118.53962799999351,
+     "rel_l2_vs_first_variant": 0.0,
+     "rel_l2_fresh_input_vs_first_variant": 0.0,
+     "median_ms": 50.08880399999782,
+     "p10_ms": 49.965636999999674,
+     "p90_ms": 50.419619999999554,
+     "min_ms": 49.84695000000272,
+     "energy": {
+      "joules_per_call": 31.56887254901961,
+      "avg_power_w": 632.0520934704202,
+      "calls": 102,
+      "seconds": 5.094556339999997,
+      "source": "nvml_energy_counter"
+     }
+    },
+    "nomask+lastlayer+fusedconv+graphs": {
+     "first_call_ms": 211.36826699999745,
+     "rel_l2_vs_first_variant": 9.456450104107432e-05,
+     "rel_l2_fresh_input_vs_first_variant": 7.955687323870283e-05,
+     "median_ms": 32.94925250000347,
+     "p10_ms": 32.87401500000442,
+     "p90_ms": 33.04228500000761,
+     "min_ms": 32.852909999988356,
+     "energy": {
+      "joules_per_call": 22.575746913580247,
+      "avg_power_w": 690.2714290763045,
+      "calls": 162,
+      "seconds": 5.298308528999996,
+      "source": "nvml_energy_counter"
+     }
+    },
+    "nomask+lastlayer+flaconv+graphs": {
+     "first_call_ms": 513.2970690000036,
+     "rel_l2_vs_first_variant": 0.014864867076973166,
+     "rel_l2_fresh_input_vs_first_variant": 0.01771756782722764,
+     "median_ms": 33.58924549998932,
+     "p10_ms": 33.50675800000147,
+     "p90_ms": 33.748185000007425,
+     "min_ms": 33.485436999995954,
+     "energy": {
+      "joules_per_call": 23.020132075471697,
+      "avg_power_w": 690.2504753582627,
+      "calls": 159,
+      "seconds": 5.302714203999983,
+      "source": "nvml_energy_counter"
+     }
+    }
+   }
+  },
+  "16x4000": {
+   "width": 4032,
+   "variants": {
+    "baseline": {
+     "first_call_ms": 447.02955700000757,
+     "rel_l2_vs_first_variant": 0.0,
+     "rel_l2_fresh_input_vs_first_variant": 0.0,
+     "median_ms": 390.5345099999806,
+     "p10_ms": 389.94050799999513,
+     "p90_ms": 391.5507570000045,
+     "min_ms": 389.6123579999937,
+     "energy": {
+      "joules_per_call": 253.73385714285715,
+      "avg_power_w": 648.4082693124701,
+      "calls": 14,
+      "seconds": 5.478452648000001,
+      "source": "nvml_energy_counter"
+     }
+    },
+    "nomask+lastlayer+fusedconv+graphs": {
+     "first_call_ms": 299.96289100000695,
+     "rel_l2_vs_first_variant": 0.0001677029611089763,
+     "rel_l2_fresh_input_vs_first_variant": 0.0006026148868385862,
+     "median_ms": 251.56812700001296,
+     "p10_ms": 250.86602799999014,
+     "p90_ms": 254.4929009999919,
+     "min_ms": 250.85402199999862,
+     "energy": {
+      "joules_per_call": 173.12095454545454,
+      "avg_power_w": 690.5762356792204,
+      "calls": 22,
+      "seconds": 5.515192680000013,
+      "source": "nvml_energy_counter"
+     }
+    },
+    "nomask+lastlayer+flaconv+graphs": {
+     "first_call_ms": 260.0381980000179,
+     "rel_l2_vs_first_variant": 0.015572453307871154,
+     "rel_l2_fresh_input_vs_first_variant": 0.01721562416454222,
+     "median_ms": 257.26133900001,
+     "p10_ms": 256.78553699998474,
+     "p90_ms": 261.3319419999982,
+     "min_ms": 256.5761699999882,
+     "energy": {
+      "joules_per_call": 176.34963636363636,
+      "avg_power_w": 685.4802792629195,
+      "calls": 22,
+      "seconds": 5.659815632000004,
+      "source": "nvml_energy_counter"
+     }
+    }
+   }
+  }
+ }
+}

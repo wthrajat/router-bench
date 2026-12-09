@@ -1,0 +1,40 @@
+{
+ "phase": "kernelonly_h100",
+ "run_id": "20261208T155255Z-kernelonly_h100",
+ "first_started": 1796745194.3085947,
+ "env": {
+  "utc": "2026-12-08T15:53:17Z",
+  "python": "3.12.16",
+  "torch_cuda_transformers_triton_fla": "2.15.0+cu132 13.2 5.23.0 3.9.0 0.6.0",
+  "cpu_model": "unknown",
+  "cpu_count": 24,
+  "nvml": {
+   "identity": {
+    "name": "NVIDIA H100 80GB HBM3",
+    "uuid": "GPU-99d1a25e-f1c3-53ca-7b57-567d1c8d8aca",
+    "driver": "620.70.06",
+    "power_limit_w": 700.0
+   },
+   "power_w": 72.903,
+   "energy_counter_supported": true,
+   "idle_energy_mj_per_s": 72689
+  },
+  "nvidia_smi": "name, uuid, driver_version, clocks.max.sm [MHz], power.limit [W]\nNVIDIA H100 80GB HBM3, GPU-99d1a25e-f1c3-53ca-7b57-567d1c8d8aca, 620.70.06, 1980 MHz, 700.00 W",
+  "layout": {
+   "their_commit": "05b1b6e1c935bfc7be14d6d1061ca30c12ad2128",
+   "service_orig_sha256": "f54c12cddda3408686aabf467886670467728d8a020ad584cfd9f88e2320f093",
+   "variants_sha256": "1740beb4ccfbca993dcd053e008f5f9ccb84d0b5ceb062d79bab40e268a7acd6",
+   "wrapper_sha256": "2a013909f7c0f1da9f12d3640bf34bd5119c896ce533c3d2773615d4320b2d58",
+   "requirements_sha256": "5e44fec873a57003e6a22b202b0170ca85c38cbb8c40b0a54b86e83430fc6281"
+  }
+ },
+ "steps": [
+  {
+   "step": "test_gdn_conv",
+   "exit": 0,
+   "seconds": 13.1,
+   "env": {},
+   "log_tail": "\n\nNotes:\n- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n/usr/local/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.\n  warn_once(FP_FUSION_DEFAULT_WARNING)\n{\"shape\": [1, 1000], \"transformers_path_ms\": 0.11694399639964104, \"fused_v1_ms\": 0.054816000163555145, \"fused_v1_effective_TBps\": 0.4483362508514357, \"fused_v2_ms\": 0.09463999792933464, \"fused_v2_effective_TBps\": 0.259678788437319, \"fused_v3_ms\": 0.046512000262737274, \"fused_v3_effective_TBps\": 0.5283797699771015, \"fused_v3fast_ms\": 0.036639999598264694, \"fused_v3fast_effective_TBps\": 0.6707423654328846, \"fused_v3hybrid_ms\": 0.03895999863743782, \"fused_v3hybrid_effective_TBps\": 0.6308008434164623, \"fla_causal_conv1d_ms\": 0.10212800279259682}\n{\"shape\": [1, 4000], \"transformers_path_ms\": 0.3887999951839447, \"fused_v1_ms\": 0.12958399951457977, \"fused_v1_effective_TBps\": 0.7586121771842642, \"fused_v2_ms\": 0.13327999413013458, \"fused_v2_effective_TBps\": 0.737575062495996, \"fused_v3_ms\": 0.09798400104045868, \"fused_v3_effective_TBps\": 1.0032658286673677, \"fused_v3fast_ms\": 0.0756320022046566, \"fused_v3fast_effective_TBps\": 1.29976725637904, \"fused_v3hybrid_ms\": 0.08983999863266945, \"fused_v3hybrid_effective_TBps\": 1.0942119489776205, \"fla_causal_conv1d_ms\": 0.12283199653029442}\n{\"shape\": [8, 1000], \"transformers_path_ms\": 1.0372479557991028, \"fused_v1_ms\": 0.20003199577331543, \"fused_v1_effective_TBps\": 0.9828827595301521, \"fused_v2_ms\": 0.1924000009894371, \"fused_v2_effective_TBps\": 1.021871096616023, \"fused_v3_ms\": 0.15812800079584122, \"fused_v3_effective_TBps\": 1.2433471555353455, \"fused_v3fast_ms\": 0.11699199676513672, \"fused_v3fast_effective_TBps\": 1.680525210580803, \"fused_v3hybrid_ms\": 0.142752006649971, \"fused_v3hybrid_effective_TBps\": 1.3772696063186298, \"fla_causal_conv1d_ms\": 0.16232000291347504}\n{\"shape\": [16, 4000], \"transformers_path_ms\": 8.17251205444336, \"fused_v1_ms\": 1.2337759733200073, \"fused_v1_effective_TBps\": 1.274837599379999, \"fused_v2_ms\": 1.1288959980010986, \"fused_v2_effective_TBps\": 1.393276265293722, \"fused_v3_ms\": 0.9910559952259064, \"fused_v3_effective_TBps\": 1.5870586602338985, \"fused_v3fast_ms\": 0.6664159893989563, \"fused_v3fast_effective_TBps\": 2.3601834665140213, \"fused_v3hybrid_ms\": 0.8949759900569916, \"fused_v3hybrid_effective_TBps\": 1.7574370904629975, \"fla_causal_conv1d_ms\": 0.6903840005397797}\n{\"shape\": [1, 120], \"equal\": true, \"max_abs\": 0.0}\n{\"shape\": [1, 1000], \"equal\": true, \"max_abs\": 0.0}\n{\"shape\": [1, 1024], \"equal\": true, \"max_abs\": 0.0}\n{\"shape\": [4, 1000], \"equal\": true, \"max_abs\": 0.0}\n{\"shape\": [16, 4000], \"equal\": true, \"max_abs\": 0.0}\n{\"v1\": 88, \"v2\": 122, \"v3\": 80, \"v3fast\": 64, \"v3hybrid\": 70}\n"
+  }
+ ]
+}

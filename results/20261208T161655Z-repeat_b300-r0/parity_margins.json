@@ -1,0 +1,340 @@
+{
+ "trainer_decisions": [
+  0,
+  2,
+  2,
+  1,
+  0,
+  1,
+  0,
+  0,
+  2,
+  2,
+  2,
+  0,
+  0,
+  1
+ ],
+ "variants": {
+  "baseline": {
+   "alone": {
+    "min_cosine": 0.9998401622993311,
+    "max_rel_l2": 0.018050051020904918,
+    "random_head_logit_error": 0.17675950583733974,
+    "fitted_head_logit_error": 0.01562168316001225,
+    "max_probability_change": 0.003357110431357224,
+    "decisions": [
+     0,
+     2,
+     2,
+     1,
+     0,
+     1,
+     0,
+     0,
+     2,
+     2,
+     2,
+     0,
+     0,
+     1
+    ],
+    "decision_flips_vs_trainer": 0
+   },
+   "batched": {
+    "min_cosine": 0.9999080937402491,
+    "max_rel_l2": 0.013588240748289196,
+    "random_head_logit_error": 0.13956099650355955,
+    "fitted_head_logit_error": 0.01562168316001225,
+    "max_probability_change": 0.0020547126859870035,
+    "decisions": [
+     0,
+     2,
+     2,
+     1,
+     0,
+     1,
+     0,
+     0,
+     2,
+     2,
+     2,
+     0,
+     0,
+     1
+    ],
+    "decision_flips_vs_trainer": 0
+   }
+  },
+  "nomask": {
+   "alone": {
+    "min_cosine": 0.9998401622993311,
+    "max_rel_l2": 0.018050051020904918,
+    "random_head_logit_error": 0.17675950583733974,
+    "fitted_head_logit_error": 0.01562168316001225,
+    "max_probability_change": 0.003357110431357224,
+    "decisions": [
+     0,
+     2,
+     2,
+     1,
+     0,
+     1,
+     0,
+     0,
+     2,
+     2,
+     2,
+     0,
+     0,
+     1
+    ],
+    "decision_flips_vs_trainer": 0,
+    "max_logit_change_vs_first_variant": 0.0,
+    "decision_flips_vs_first_variant": 0
+   },
+   "batched": {
+    "min_cosine": 0.9999080937402491,
+    "max_rel_l2": 0.013588240748289196,
+    "random_head_logit_error": 0.13956099650355955,
+    "fitted_head_logit_error": 0.01562168316001225,
+    "max_probability_change": 0.0020547126859870035,
+    "decisions": [
+     0,
+     2,
+     2,
+     1,
+     0,
+     1,
+     0,
+     0,
+     2,
+     2,
+     2,
+     0,
+     0,
+     1
+    ],
+    "decision_flips_vs_trainer": 0,
+    "max_logit_change_vs_first_variant": 0.0,
+    "decision_flips_vs_first_variant": 0
+   }
+  },
+  "nomask+lastlayer": {
+   "alone": {
+    "min_cosine": 0.9998401622993311,
+    "max_rel_l2": 0.018050051020904918,
+    "random_head_logit_error": 0.17653296423839218,
+    "fitted_head_logit_error": 0.016667982117863384,
+    "max_probability_change": 0.0033580414770468248,
+    "decisions": [
+     0,
+     2,
+     2,
+     1,
+     0,
+     1,
+     0,
+     0,
+     2,
+     2,
+     2,
+     0,
+     0,
+     1
+    ],
+    "decision_flips_vs_trainer": 0,
+    "max_logit_change_vs_first_variant": 0.0014657974243164062,
+    "decision_flips_vs_first_variant": 0
+   },
+   "batched": {
+    "min_cosine": 0.9999092661313106,
+    "max_rel_l2": 0.01349988013150126,
+    "random_head_logit_error": 0.14848122839193378,
+    "fitted_head_logit_error": 0.016667982117863384,
+    "max_probability_change": 0.0020580475078059712,
+    "decisions": [
+     0,
+     2,
+     2,
+     1,
+     0,
+     1,
+     0,
+     0,
+     2,
+     2,
+     2,
+     0,
+     0,
+     1
+    ],
+    "decision_flips_vs_trainer": 0,
+    "max_logit_change_vs_first_variant": 0.0014657974243164062,
+    "decision_flips_vs_first_variant": 0
+   }
+  },
+  "nomask+lastlayer+fusedconv": {
+   "alone": {
+    "min_cosine": 0.9998401622993311,
+    "max_rel_l2": 0.018050051020904918,
+    "random_head_logit_error": 0.17653296423839218,
+    "fitted_head_logit_error": 0.016667982117863384,
+    "max_probability_change": 0.0033580414770468248,
+    "decisions": [
+     0,
+     2,
+     2,
+     1,
+     0,
+     1,
+     0,
+     0,
+     2,
+     2,
+     2,
+     0,
+     0,
+     1
+    ],
+    "decision_flips_vs_trainer": 0,
+    "max_logit_change_vs_first_variant": 0.0014657974243164062,
+    "decision_flips_vs_first_variant": 0
+   },
+   "batched": {
+    "min_cosine": 0.9999092661313106,
+    "max_rel_l2": 0.01349988013150126,
+    "random_head_logit_error": 0.14848122839193378,
+    "fitted_head_logit_error": 0.016667982117863384,
+    "max_probability_change": 0.0020580475078059712,
+    "decisions": [
+     0,
+     2,
+     2,
+     1,
+     0,
+     1,
+     0,
+     0,
+     2,
+     2,
+     2,
+     0,
+     0,
+     1
+    ],
+    "decision_flips_vs_trainer": 0,
+    "max_logit_change_vs_first_variant": 0.0014657974243164062,
+    "decision_flips_vs_first_variant": 0
+   }
+  },
+  "nomask+lastlayer+flaconv": {
+   "alone": {
+    "min_cosine": 0.9997757823729255,
+    "max_rel_l2": 0.02161172368060917,
+    "random_head_logit_error": 0.1729401898679208,
+    "fitted_head_logit_error": 0.026320621452856692,
+    "max_probability_change": 0.0046660208032947015,
+    "decisions": [
+     0,
+     2,
+     2,
+     1,
+     0,
+     1,
+     0,
+     0,
+     2,
+     2,
+     2,
+     0,
+     0,
+     1
+    ],
+    "decision_flips_vs_trainer": 0,
+    "max_logit_change_vs_first_variant": 0.018182367086410522,
+    "decision_flips_vs_first_variant": 0
+   },
+   "batched": {
+    "min_cosine": 0.9997895803199248,
+    "max_rel_l2": 0.020821616555286925,
+    "random_head_logit_error": 0.24700702985974854,
+    "fitted_head_logit_error": 0.022422844789667877,
+    "max_probability_change": 0.006232063682896971,
+    "decisions": [
+     0,
+     2,
+     2,
+     1,
+     0,
+     1,
+     0,
+     0,
+     2,
+     2,
+     2,
+     0,
+     0,
+     1
+    ],
+    "decision_flips_vs_trainer": 0,
+    "max_logit_change_vs_first_variant": 0.018182367086410522,
+    "decision_flips_vs_first_variant": 0
+   }
+  },
+  "nomask+lastlayer+fusedconv+graphs": {
+   "alone": {
+    "min_cosine": 0.9998401622993311,
+    "max_rel_l2": 0.018050051020904918,
+    "random_head_logit_error": 0.17653296423839218,
+    "fitted_head_logit_error": 0.016667982117863384,
+    "max_probability_change": 0.0033580414770468248,
+    "decisions": [
+     0,
+     2,
+     2,
+     1,
+     0,
+     1,
+     0,
+     0,
+     2,
+     2,
+     2,
+     0,
+     0,
+     1
+    ],
+    "decision_flips_vs_trainer": 0,
+    "max_logit_change_vs_first_variant": 0.0014657974243164062,
+    "decision_flips_vs_first_variant": 0
+   },
+   "batched": {
+    "min_cosine": 0.9999092661313106,
+    "max_rel_l2": 0.01349988013150126,
+    "random_head_logit_error": 0.14848122839193378,
+    "fitted_head_logit_error": 0.016667982117863384,
+    "max_probability_change": 0.0020580475078059712,
+    "decisions": [
+     0,
+     2,
+     2,
+     1,
+     0,
+     1,
+     0,
+     0,
+     2,
+     2,
+     2,
+     0,
+     0,
+     1
+    ],
+    "decision_flips_vs_trainer": 0,
+    "max_logit_change_vs_first_variant": 0.0014657974243164062,
+    "decision_flips_vs_first_variant": 0
+   }
+  }
+ }
+}

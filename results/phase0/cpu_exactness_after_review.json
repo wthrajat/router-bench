@@ -1,0 +1,38 @@
+{
+ "machine": "macOS-27.2.1-arm64-arm-64bit",
+ "torch": "2.15.0",
+ "dtype": "float32",
+ "load_seconds": 1.7,
+ "width": 320,
+ "lengths": [
+  20,
+  31,
+  41,
+  69,
+  15,
+  1,
+  63,
+  64,
+  65,
+  129,
+  300
+ ],
+ "noise_floor_alone_vs_batched_rel_l2": 3.4800880257535027e-06,
+ "variants": {
+  "nomask": {
+   "rel_l2_vs_baseline": 0.0,
+   "max_abs_vs_baseline": 0.0,
+   "rel_l2_vs_alone": 3.4800880257535027e-06
+  },
+  "lastlayer": {
+   "rel_l2_vs_baseline": 0.0,
+   "max_abs_vs_baseline": 0.0,
+   "rel_l2_vs_alone": 3.4800880257535027e-06
+  },
+  "nomask+lastlayer": {
+   "rel_l2_vs_baseline": 0.0,
+   "max_abs_vs_baseline": 0.0,
+   "rel_l2_vs_alone": 3.4800880257535027e-06
+  }
+ }
+}

@@ -1,0 +1,9 @@
+# Gradiated's repo has no license: keep it local, never publish it.
+third_party/
+.venv/
+__pycache__/
+*.pyc
+hf-cache/
+build/
+results/**/bundles/
+runs.csv

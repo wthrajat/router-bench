@@ -1,0 +1,47 @@
+{
+ "phase": "repeat_h100",
+ "run_id": "20261208T161634Z-repeat_h100-r2",
+ "first_started": 1796746600.6759603,
+ "env": {
+  "utc": "2026-12-08T16:16:44Z",
+  "python": "3.12.16",
+  "torch_cuda_transformers_triton_fla": "2.15.0+cu132 13.2 5.23.0 3.9.0 0.6.0",
+  "cpu_model": "unknown",
+  "cpu_count": 24,
+  "nvml": {
+   "identity": {
+    "name": "NVIDIA H100 80GB HBM3",
+    "uuid": "GPU-c9ec5956-4b64-828d-4040-bbc6f2c98d0e",
+    "driver": "620.70.06",
+    "power_limit_w": 700.0
+   },
+   "power_w": 75.595,
+   "energy_counter_supported": true,
+   "idle_energy_mj_per_s": 75554
+  },
+  "nvidia_smi": "name, uuid, driver_version, clocks.max.sm [MHz], power.limit [W]\nNVIDIA H100 80GB HBM3, GPU-c9ec5956-4b64-828d-4040-bbc6f2c98d0e, 620.70.06, 1980 MHz, 700.00 W",
+  "layout": {
+   "their_commit": "05b1b6e1c935bfc7be14d6d1061ca30c12ad2128",
+   "service_orig_sha256": "f54c12cddda3408686aabf467886670467728d8a020ad584cfd9f88e2320f093",
+   "variants_sha256": "6dcf88bbe971beb80b57def3fc5900b9bdef589c0dd6b8b064a8f22a56592a3b",
+   "wrapper_sha256": "2a013909f7c0f1da9f12d3640bf34bd5119c896ce533c3d2773615d4320b2d58",
+   "requirements_sha256": "5e44fec873a57003e6a22b202b0170ca85c38cbb8c40b0a54b86e83430fc6281"
+  }
+ },
+ "steps": [
+  {
+   "step": "forward_bench",
+   "exit": 0,
+   "seconds": 48.7,
+   "env": {},
+   "log_tail": "yers.{12...23}.mlp.gate_proj.weight                                      | UNEXPECTED |  | \nmodel.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.dt_bias            | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.k_proj.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.k_norm.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.q_norm.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.A_log              | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.q_proj.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.v_proj.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.o_proj.weight                                | UNEXPECTED |  | \n\nNotes:\n- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n{\"layer\": 12, \"load_s\": 8.3, \"hidden\": 2048, \"mem_gib\": 2.23}\n[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n/usr/local/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.\n  warn_once(FP_FUSION_DEFAULT_WARNING)\n{\"batch\": 1, \"tokens\": 128, \"first_ms\": 4887.8, \"p50_ms\": 16.62, \"min_ms\": 16.5, \"tok_per_s\": 7701}\n{\"batch\": 1, \"tokens\": 512, \"first_ms\": 77.3, \"p50_ms\": 16.69, \"min_ms\": 16.57, \"tok_per_s\": 30671}\n{\"batch\": 1, \"tokens\": 1024, \"first_ms\": 64.4, \"p50_ms\": 16.83, \"min_ms\": 16.66, \"tok_per_s\": 60838}\n{\"batch\": 1, \"tokens\": 2048, \"first_ms\": 63.7, \"p50_ms\": 17.08, \"min_ms\": 16.9, \"tok_per_s\": 119941}\n{\"batch\": 1, \"tokens\": 4096, \"first_ms\": 71.6, \"p50_ms\": 23.46, \"min_ms\": 23.41, \"tok_per_s\": 174566}\n{\"batch\": 1, \"tokens\": 8192, \"first_ms\": 542.2, \"p50_ms\": 45.46, \"min_ms\": 45.35, \"tok_per_s\": 180202}\n{\"batch\": 8, \"tokens\": 1024, \"first_ms\": 710.7, \"p50_ms\": 47.94, \"min_ms\": 47.77, \"tok_per_s\": 170871}\n{\"batch\": 32, \"tokens\": 1024, \"first_ms\": 2033.3, \"p50_ms\": 182.06, \"min_ms\": 181.68, \"tok_per_s\": 179987}\n{\"batch\": 64, \"tokens\": 1024, \"first_ms\": 1746.4, \"p50_ms\": 362.82, \"min_ms\": 362.1, \"tok_per_s\": 180628}\n{\"batch\": 8, \"tokens\": 4096, \"first_ms\": 185.3, \"p50_ms\": 184.69, \"min_ms\": 184.45, \"tok_per_s\": 177423}\n{\"batch\": 16, \"tokens\": 4096, \"first_ms\": 892.3, \"p50_ms\": 368.44, \"min_ms\": 367.78, \"tok_per_s\": 177872}\n{\"layer\": 12, \"new_shape_first_ms\": 242.2, \"peak_mem_gib\": 6.89}\n"
+  },
+  {
+   "step": "profile_repeat",
+   "exit": 0,
+   "seconds": 123.9,
+   "env": {},
+   "log_tail": ", 16, 17, 18, 20, 21, 22}.linear_attn.in_proj_z.weight   | UNEXPECTED |  | \nmodel.language_model.layers.{12...23}.post_attention_layernorm.weight                           | UNEXPECTED |  | \nmodel.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.out_proj.weight    | UNEXPECTED |  | \nmodel.language_model.layers.{12...23}.mlp.up_proj.weight                                        | UNEXPECTED |  | \nmodel.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.in_proj_a.weight   | UNEXPECTED |  | \nmodel.language_model.layers.{12...23}.input_layernorm.weight                                    | UNEXPECTED |  | \nmodel.language_model.layers.{12...23}.mlp.gate_proj.weight                                      | UNEXPECTED |  | \nmodel.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.dt_bias            | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.k_proj.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.k_norm.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.q_norm.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.A_log              | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.q_proj.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.v_proj.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.o_proj.weight                                | UNEXPECTED |  | \n\nNotes:\n- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n/usr/local/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.\n  warn_once(FP_FUSION_DEFAULT_WARNING)\n{\"1x120\": {\"baseline\": 16.59, \"nomask+lastlayer+fusedconv+graphs\": 2.49, \"nomask+lastlayer+flaconv+graphs\": 2.46}}\n{\"1x1000\": {\"baseline\": 16.62, \"nomask+lastlayer+fusedconv+graphs\": 5.14, \"nomask+lastlayer+flaconv+graphs\": 5.16}}\n{\"1x4000\": {\"baseline\": 26.18, \"nomask+lastlayer+fusedconv+graphs\": 17.62, \"nomask+lastlayer+flaconv+graphs\": 17.85}}\n{\"8x1000\": {\"baseline\": 50.04, \"nomask+lastlayer+fusedconv+graphs\": 33.04, \"nomask+lastlayer+flaconv+graphs\": 33.7}}\n{\"16x4000\": {\"baseline\": 393.25, \"nomask+lastlayer+fusedconv+graphs\": 254.2, \"nomask+lastlayer+flaconv+graphs\": 259.75}}\n"
+  }
+ ]
+}

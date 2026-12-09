@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "context": 2048,
+   "new": 300,
+   "rel_l2": 0.0,
+   "full_ms": 14.196153500009245,
+   "resumed_new_tokens_ms": 14.627912999998216,
+   "cache_mib": 21.421875
+  },
+  {
+   "context": 8000,
+   "new": 300,
+   "rel_l2": 0.0,
+   "full_ms": 45.0188110000056,
+   "resumed_new_tokens_ms": 15.036680500017496,
+   "cache_mib": 56.296875
+  },
+  {
+   "context": 8192,
+   "new": 300,
+   "rel_l2": 0.0,
+   "full_ms": 46.119308000001524,
+   "resumed_new_tokens_ms": 15.291831500007902,
+   "cache_mib": 57.421875
+  },
+  {
+   "context": 16000,
+   "new": 300,
+   "rel_l2": 0.0,
+   "full_ms": 87.8994294999984,
+   "resumed_new_tokens_ms": 15.957771999993042,
+   "cache_mib": 103.171875
+  },
+  {
+   "context": 8000,
+   "new": 50,
+   "rel_l2": 0.01123537216335535,
+   "full_ms": 44.06189649999703,
+   "resumed_new_tokens_ms": 15.201347500010343,
+   "cache_mib": 56.296875
+  },
+  {
+   "context": 8000,
+   "new": 1000,
+   "rel_l2": 0.0,
+   "full_ms": 49.23546399999168,
+   "resumed_new_tokens_ms": 15.36364800000456,
+   "cache_mib": 56.296875
+  }
+ ]
+}

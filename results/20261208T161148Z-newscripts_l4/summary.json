@@ -1,0 +1,54 @@
+{
+ "phase": "newscripts_l4",
+ "run_id": "20261208T161148Z-newscripts_l4",
+ "first_started": 1796746314.023796,
+ "env": {
+  "utc": "2026-12-08T16:12:01Z",
+  "python": "3.12.16",
+  "torch_cuda_transformers_triton_fla": "2.15.0+cu132 13.2 5.23.0 3.9.0 0.6.0",
+  "cpu_model": "unknown",
+  "cpu_count": 20,
+  "nvml": {
+   "identity": {
+    "name": "NVIDIA L4",
+    "uuid": "GPU-70d25e53-0f91-44f9-e0f4-b66427270c75",
+    "driver": "620.70.06",
+    "power_limit_w": 72.0
+   },
+   "power_w": 17.238,
+   "energy_counter_supported": true,
+   "idle_energy_mj_per_s": 17175
+  },
+  "nvidia_smi": "name, uuid, driver_version, clocks.max.sm [MHz], power.limit [W]\nNVIDIA L4, GPU-70d25e53-0f91-44f9-e0f4-b66427270c75, 620.70.06, 2040 MHz, 72.00 W",
+  "layout": {
+   "their_commit": "05b1b6e1c935bfc7be14d6d1061ca30c12ad2128",
+   "service_orig_sha256": "f54c12cddda3408686aabf467886670467728d8a020ad584cfd9f88e2320f093",
+   "variants_sha256": "6dcf88bbe971beb80b57def3fc5900b9bdef589c0dd6b8b064a8f22a56592a3b",
+   "wrapper_sha256": "2a013909f7c0f1da9f12d3640bf34bd5119c896ce533c3d2773615d4320b2d58",
+   "requirements_sha256": "5e44fec873a57003e6a22b202b0170ca85c38cbb8c40b0a54b86e83430fc6281"
+  }
+ },
+ "steps": [
+  {
+   "step": "profile_flaconv",
+   "exit": 0,
+   "seconds": 58.9,
+   "env": {},
+   "log_tail": "12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.in_proj_b.weight   | UNEXPECTED |  | \nmodel.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.conv1d.weight      | UNEXPECTED |  | \nmodel.language_model.layers.{12...23}.mlp.down_proj.weight                                      | UNEXPECTED |  | \nmodel.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.in_proj_z.weight   | UNEXPECTED |  | \nmodel.language_model.layers.{12...23}.post_attention_layernorm.weight                           | UNEXPECTED |  | \nmodel.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.out_proj.weight    | UNEXPECTED |  | \nmodel.language_model.layers.{12...23}.mlp.up_proj.weight                                        | UNEXPECTED |  | \nmodel.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.in_proj_a.weight   | UNEXPECTED |  | \nmodel.language_model.layers.{12...23}.input_layernorm.weight                                    | UNEXPECTED |  | \nmodel.language_model.layers.{12...23}.mlp.gate_proj.weight                                      | UNEXPECTED |  | \nmodel.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.dt_bias            | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.k_proj.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.k_norm.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.q_norm.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.A_log              | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.q_proj.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.v_proj.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.o_proj.weight                                | UNEXPECTED |  | \n\nNotes:\n- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n/usr/local/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.\n  warn_once(FP_FUSION_DEFAULT_WARNING)\n{\"1x120\": {\"nomask+lastlayer\": 30.24, \"nomask+lastlayer+flaconv\": 31.73, \"nomask+lastlayer+flaconv+graphs\": 8.91}}\n{\"1x1000\": {\"nomask+lastlayer\": 40.78, \"nomask+lastlayer+flaconv\": 36.71, \"nomask+lastlayer+flaconv+graphs\": 34.41}}\n"
+  },
+  {
+   "step": "parity_margins",
+   "exit": 1,
+   "seconds": 14.5,
+   "env": {},
+   "log_tail": ".language_model.layers.{12...23}.mlp.down_proj.weight                                      | UNEXPECTED |  | \nmodel.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.in_proj_z.weight   | UNEXPECTED |  | \nmodel.language_model.layers.{12...23}.post_attention_layernorm.weight                           | UNEXPECTED |  | \nmodel.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.out_proj.weight    | UNEXPECTED |  | \nmodel.language_model.layers.{12...23}.mlp.up_proj.weight                                        | UNEXPECTED |  | \nmodel.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.in_proj_a.weight   | UNEXPECTED |  | \nmodel.language_model.layers.{12...23}.input_layernorm.weight                                    | UNEXPECTED |  | \nmodel.language_model.layers.{12...23}.mlp.gate_proj.weight                                      | UNEXPECTED |  | \nmodel.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.dt_bias            | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.k_proj.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.k_norm.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.q_norm.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.A_log              | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.q_proj.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.v_proj.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.o_proj.weight                                | UNEXPECTED |  | \n\nNotes:\n- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\nTraceback (most recent call last):\n  File \"/harness/parity_margins.py\", line 100, in <module>\n    main()\n  File \"/harness/parity_margins.py\", line 63, in main\n    head = service.load_head(Path(tmp), backbone, device=\"cuda\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/runtime/product/inference/runtimes/router/service_orig.py\", line 294, in load_head\n    return _parse_head(Path(directory), backbone, expected, device)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/runtime/product/inference/runtimes/router/service_orig.py\", line 307, in _parse_head\n    check_config(cfg, backbone)\n  File \"/runtime/product/inference/runtimes/router/service_orig.py\", line 178, in check_config\n    raise ValueError(\"; \".join(problems))\nValueError: trained on Qwen/Qwen3.5-2B@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb, not Qwen/Qwen3.5-2B@15852e8c16360a2fea060d615a32b45270f8a8fc; serving_revision bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb is not this runtime's 15852e8c16360a2fea060d615a32b45270f8a8fc\n"
+  },
+  {
+   "step": "graph_cost",
+   "exit": 0,
+   "seconds": 173.3,
+   "env": {},
+   "log_tail": "weight                                      | UNEXPECTED |  | \nmodel.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.in_proj_z.weight   | UNEXPECTED |  | \nmodel.language_model.layers.{12...23}.post_attention_layernorm.weight                           | UNEXPECTED |  | \nmodel.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.out_proj.weight    | UNEXPECTED |  | \nmodel.language_model.layers.{12...23}.mlp.up_proj.weight                                        | UNEXPECTED |  | \nmodel.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.in_proj_a.weight   | UNEXPECTED |  | \nmodel.language_model.layers.{12...23}.input_layernorm.weight                                    | UNEXPECTED |  | \nmodel.language_model.layers.{12...23}.mlp.gate_proj.weight                                      | UNEXPECTED |  | \nmodel.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.dt_bias            | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.k_proj.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.k_norm.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.q_norm.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.A_log              | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.q_proj.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.v_proj.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.o_proj.weight                                | UNEXPECTED |  | \n\nNotes:\n- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n/usr/local/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.\n  warn_once(FP_FUSION_DEFAULT_WARNING)\n{\"after_load\": {\"allocated_gib\": 2.2262282371520996, \"reserved_gib\": 2.265625, \"peak_allocated_gib\": 2.2262282371520996}, \"baseline_warm\": {\"seconds\": 41.999881744384766, \"shapes\": 62, \"allocated_gib\": 2.2262282371520996, \"reserved_gib\": 20.494140625, \"peak_allocated_gib\": 4.5580153465271}, \"full_warm_with_graphs\": {\"seconds\": 116.3887369632721, \"shapes\": 218, \"graphs\": 194, \"allocated_gib\": 2.237917423248291, \"reserved_gib\": 17.50390625, \"peak_allocated_gib\": 4.569461345672607}}\n"
+  }
+ ]
+}

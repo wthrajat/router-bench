@@ -1,0 +1,18 @@
+{
+ "1k": {
+  "tokens": 1221,
+  "identical_ids": true,
+  "render_ms": 0.0158,
+  "prompt_ids_ms": 3.4136,
+  "render_plus_plain_tokenize_ms": 2.9337,
+  "rendered_chars": 7495
+ },
+ "4k": {
+  "tokens": 4855,
+  "identical_ids": true,
+  "render_ms": 0.0255,
+  "prompt_ids_ms": 13.8429,
+  "render_plus_plain_tokenize_ms": 11.7313,
+  "rendered_chars": 29894
+ }
+}

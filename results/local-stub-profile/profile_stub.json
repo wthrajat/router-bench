@@ -1,0 +1,548 @@
+{
+ "threads": [
+  {
+   "name": "_MainThread",
+   "tid": 8473187072,
+   "cpu_s": 5.3501
+  },
+  {
+   "name": "Thread",
+   "tid": 6264418304,
+   "cpu_s": 1.7509
+  },
+  {
+   "name": "Thread",
+   "tid": 481120497664,
+   "cpu_s": 1.4299
+  },
+  {
+   "name": "Thread",
+   "tid": 481154150400,
+   "cpu_s": 1.3454
+  },
+  {
+   "name": "Thread",
+   "tid": 481170976768,
+   "cpu_s": 1.338
+  },
+  {
+   "name": "Thread",
+   "tid": 481137324032,
+   "cpu_s": 1.3319
+  },
+  {
+   "name": "Thread",
+   "tid": 481204629504,
+   "cpu_s": 1.277
+  },
+  {
+   "name": "Thread",
+   "tid": 481221455872,
+   "cpu_s": 1.2449
+  },
+  {
+   "name": "Thread",
+   "tid": 481187803136,
+   "cpu_s": 1.2033
+  },
+  {
+   "name": "Thread",
+   "tid": 6247591936,
+   "cpu_s": 1.1634
+  },
+  {
+   "name": "TMonitor",
+   "tid": 6120173568,
+   "cpu_s": 0.0003
+  },
+  {
+   "name": "TMonitor",
+   "tid": 481103671296,
+   "cpu_s": 0.0002
+  }
+ ],
+ "by_own_time": [
+  {
+   "function": "build/runtime/product/inference/runtimes/router/vendor/grad_trainer/templates.py:892 <genexpr>",
+   "calls": 4241150,
+   "own_s": 2.4276,
+   "total_s": 2.4276
+  },
+  {
+   "function": ".venv/lib/python3.12/site-packages/transformers/tokenization_utils_tokenizers.py:776 Qwen3_5Tokenizer._convert_encoding",
+   "calls": 2865,
+   "own_s": 0.257,
+   "total_s": 0.2643
+  },
+  {
+   "function": "build/runtime/product/inference/runtimes/router/service_orig.py:374 prompt_ids",
+   "calls": 2865,
+   "own_s": 0.2025,
+   "total_s": 9.7646
+  },
+  {
+   "function": "build/runtime/product/inference/runtimes/router/service_orig.py:714 validate",
+   "calls": 2865,
+   "own_s": 0.1989,
+   "total_s": 0.4869
+  },
+  {
+   "function": "~/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/asyncio/base_events.py:1922 _UnixSelectorEventLoop._run_once",
+   "calls": 12209,
+   "own_s": 0.1705,
+   "total_s": 5.3388
+  },
+  {
+   "function": ".venv/lib/python3.12/site-packages/h11/_headers.py:152 normalize_and_validate",
+   "calls": 5733,
+   "own_s": 0.1235,
+   "total_s": 0.307
+  },
+  {
+   "function": ".venv/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py:174 H11Protocol.handle_events",
+   "calls": 5733,
+   "own_s": 0.1053,
+   "total_s": 1.0831
+  },
+  {
+   "function": "build/runtime/product/inference/runtimes/router/vendor/grad_trainer/templates.py:863 tokenize_rendered",
+   "calls": 2865,
+   "own_s": 0.0985,
+   "total_s": 9.321
+  },
+  {
+   "function": "~/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/threading.py:299 Condition.__enter__",
+   "calls": 68268,
+   "own_s": 0.0972,
+   "total_s": 0.1451
+  },
+  {
+   "function": "~/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/threading.py:302 Condition.__exit__",
+   "calls": 68268,
+   "own_s": 0.0929,
+   "total_s": 0.1366
+  },
+  {
+   "function": "~/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/asyncio/base_events.py:818 _UnixSelectorEventLoop._call_soon",
+   "calls": 40455,
+   "own_s": 0.0908,
+   "total_s": 0.2164
+  },
+  {
+   "function": ".venv/lib/python3.12/site-packages/h11/_util.py:84 validate",
+   "calls": 45867,
+   "own_s": 0.0884,
+   "total_s": 0.1589
+  },
+  {
+   "function": ".venv/lib/python3.12/site-packages/h11/_connection.py:272 Connection._process_event",
+   "calls": 17232,
+   "own_s": 0.0823,
+   "total_s": 0.4435
+  },
+  {
+   "function": "~/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/asyncio/events.py:36 Handle.__init__",
+   "calls": 46355,
+   "own_s": 0.0808,
+   "total_s": 0.1213
+  },
+  {
+   "function": "~/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/asyncio/events.py:86 TimerHandle._run",
+   "calls": 47609,
+   "own_s": 0.0717,
+   "total_s": 4.7703
+  },
+  {
+   "function": "~/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/asyncio/base_events.py:789 _UnixSelectorEventLoop.call_soon",
+   "calls": 31860,
+   "own_s": 0.0665,
+   "total_s": 0.2418
+  },
+  {
+   "function": "build/runtime/product/inference/runtimes/router/service_orig.py:269 Head.apply",
+   "calls": 2854,
+   "own_s": 0.0646,
+   "total_s": 0.6011
+  },
+  {
+   "function": ".venv/lib/python3.12/site-packages/h11/_connection.py:438 Connection.next_event",
+   "calls": 14329,
+   "own_s": 0.0633,
+   "total_s": 0.8143
+  },
+  {
+   "function": ".venv/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py:447 RequestResponseCycle.send",
+   "calls": 5734,
+   "own_s": 0.0611,
+   "total_s": 1.0963
+  },
+  {
+   "function": ".venv/lib/python3.12/site-packages/h11/_connection.py:342 Connection._respond_to_state_changes",
+   "calls": 20099,
+   "own_s": 0.0604,
+   "total_s": 0.2119
+  },
+  {
+   "function": "~/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/asyncio/base_futures.py:13 isfuture",
+   "calls": 42967,
+   "own_s": 0.0576,
+   "total_s": 0.0849
+  },
+  {
+   "function": "~/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/selectors.py:558 KqueueSelector.select",
+   "calls": 12210,
+   "own_s": 0.0547,
+   "total_s": 0.1989
+  },
+  {
+   "function": ".venv/lib/python3.12/site-packages/torch/nn/modules/module.py:1791 Sequential._call_impl",
+   "calls": 14270,
+   "own_s": 0.0506,
+   "total_s": 0.3571
+  },
+  {
+   "function": ".venv/lib/python3.12/site-packages/h11/_connection.py:320 Connection._get_io_object",
+   "calls": 20204,
+   "own_s": 0.0477,
+   "total_s": 0.1255
+  },
+  {
+   "function": "~/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/asyncio/base_events.py:2017 _UnixSelectorEventLoop.get_debug",
+   "calls": 72549,
+   "own_s": 0.0474,
+   "total_s": 0.0474
+  },
+  {
+   "function": ".venv/lib/python3.12/site-packages/h11/_headers.py:209 get_comma_header",
+   "calls": 28665,
+   "own_s": 0.045,
+   "total_s": 0.0677
+  },
+  {
+   "function": ".venv/lib/python3.12/site-packages/h11/_state.py:275 ConnectionState.process_event",
+   "calls": 17232,
+   "own_s": 0.0433,
+   "total_s": 0.1266
+  },
+  {
+   "function": "~/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/asyncio/events.py:127 TimerHandle.__lt__",
+   "calls": 34007,
+   "own_s": 0.0423,
+   "total_s": 0.0627
+  },
+  {
+   "function": ".venv/lib/python3.12/site-packages/h11/_state.py:316 ConnectionState._fire_state_triggered_transitions",
+   "calls": 17232,
+   "own_s": 0.0423,
+   "total_s": 0.0669
+  },
+  {
+   "function": "build/runtime/product/inference/runtimes/router/service_orig.py:574 Batcher.run_batch",
+   "calls": 716,
+   "own_s": 0.0415,
+   "total_s": 0.9585
+  },
+  {
+   "function": ".venv/lib/python3.12/site-packages/h11/_connection.py:410 Connection._extract_next_receive_event",
+   "calls": 14329,
+   "own_s": 0.0399,
+   "total_s": 0.4867
+  },
+  {
+   "function": "<frozen abc>:117 __instancecheck__",
+   "calls": 29035,
+   "own_s": 0.0383,
+   "total_s": 0.0603
+  },
+  {
+   "function": "~/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/asyncio/futures.py:367 _chain_future",
+   "calls": 5729,
+   "own_s": 0.0381,
+   "total_s": 0.1437
+  },
+  {
+   "function": "build/runtime/product/inference/runtimes/router/service_orig.py:744 <genexpr>",
+   "calls": 62788,
+   "own_s": 0.038,
+   "total_s": 0.038
+  },
+  {
+   "function": ".venv/lib/python3.12/site-packages/h11/_receivebuffer.py:104 ReceiveBuffer.maybe_extract_lines",
+   "calls": 5733,
+   "own_s": 0.038,
+   "total_s": 0.0696
+  },
+  {
+   "function": "build/runtime/product/inference/runtimes/router/service_orig.py:776 Engine.prepare",
+   "calls": 2865,
+   "own_s": 0.0378,
+   "total_s": 10.551
+  },
+  {
+   "function": "build/runtime/product/inference/runtimes/router/service_orig.py:976 App._read_json",
+   "calls": 2864,
+   "own_s": 0.0374,
+   "total_s": 0.2919
+  },
+  {
+   "function": ".venv/lib/python3.12/site-packages/transformers/tokenization_utils_tokenizers.py:972 Qwen3_5Tokenizer._encode_plus",
+   "calls": 2865,
+   "own_s": 0.0368,
+   "total_s": 3.9772
+  },
+  {
+   "function": "build/runtime/product/inference/runtimes/router/vendor/grad_router.py:422 RouterPolicy.probabilities",
+   "calls": 2865,
+   "own_s": 0.0366,
+   "total_s": 0.0949
+  },
+  {
+   "function": "build/runtime/product/inference/runtimes/router/service_orig.py:1004 App._infer",
+   "calls": 2865,
+   "own_s": 0.0363,
+   "total_s": 1.9101
+  }
+ ],
+ "by_total_time": [
+  {
+   "function": "~/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/concurrent/futures/thread.py:54 _WorkItem.run",
+   "calls": 2864,
+   "own_s": 0.0132,
+   "total_s": 10.7679
+  },
+  {
+   "function": "build/runtime/product/inference/runtimes/router/stage_times.py:26 Engine.prepare",
+   "calls": 2865,
+   "own_s": 0.0162,
+   "total_s": 10.5755
+  },
+  {
+   "function": "build/runtime/product/inference/runtimes/router/frontend_profile.py:22 Engine.prepare",
+   "calls": 2864,
+   "own_s": 0.0088,
+   "total_s": 10.5632
+  },
+  {
+   "function": "build/runtime/product/inference/runtimes/router/service_orig.py:776 Engine.prepare",
+   "calls": 2865,
+   "own_s": 0.0378,
+   "total_s": 10.551
+  },
+  {
+   "function": "build/runtime/product/inference/runtimes/router/service_orig.py:374 prompt_ids",
+   "calls": 2865,
+   "own_s": 0.2025,
+   "total_s": 9.7646
+  },
+  {
+   "function": "build/runtime/product/inference/runtimes/router/vendor/grad_trainer/templates.py:863 tokenize_rendered",
+   "calls": 2865,
+   "own_s": 0.0985,
+   "total_s": 9.321
+  },
+  {
+   "function": "build/runtime/product/inference/runtimes/router/vendor/grad_trainer/templates.py:873 tokenize_rendered_batch",
+   "calls": 2865,
+   "own_s": 0.0183,
+   "total_s": 9.2225
+  },
+  {
+   "function": "~/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/asyncio/base_events.py:1922 _UnixSelectorEventLoop._run_once",
+   "calls": 12209,
+   "own_s": 0.1705,
+   "total_s": 5.3388
+  },
+  {
+   "function": "~/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/threading.py:1001 Thread.run",
+   "calls": 7,
+   "own_s": 0.0001,
+   "total_s": 5.1253
+  },
+  {
+   "function": "~/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/concurrent/futures/thread.py:70 _worker",
+   "calls": 7,
+   "own_s": 0.0085,
+   "total_s": 5.1253
+  },
+  {
+   "function": "build/runtime/product/inference/runtimes/router/vendor/grad_trainer/templates.py:890 _tokenized",
+   "calls": 2865,
+   "own_s": 0.0295,
+   "total_s": 5.1093
+  },
+  {
+   "function": "~/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/asyncio/events.py:86 TimerHandle._run",
+   "calls": 47609,
+   "own_s": 0.0717,
+   "total_s": 4.7703
+  },
+  {
+   "function": ".venv/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:2448 Qwen3_5Tokenizer.__call__",
+   "calls": 2865,
+   "own_s": 0.0327,
+   "total_s": 4.062
+  },
+  {
+   "function": ".venv/lib/python3.12/site-packages/transformers/tokenization_utils_tokenizers.py:972 Qwen3_5Tokenizer._encode_plus",
+   "calls": 2865,
+   "own_s": 0.0368,
+   "total_s": 3.9772
+  },
+  {
+   "function": ".venv/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py:401 RequestResponseCycle.run_asgi",
+   "calls": 2867,
+   "own_s": 0.012,
+   "total_s": 2.4642
+  },
+  {
+   "function": ".venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py:27 ProxyHeadersMiddleware.__call__",
+   "calls": 2868,
+   "own_s": 0.0207,
+   "total_s": 2.4525
+  },
+  {
+   "function": "build/runtime/product/inference/runtimes/router/vendor/grad_trainer/templates.py:892 <genexpr>",
+   "calls": 4241150,
+   "own_s": 2.4276,
+   "total_s": 2.4276
+  },
+  {
+   "function": "build/runtime/product/inference/runtimes/router/service_orig.py:846 App.__call__",
+   "calls": 2868,
+   "own_s": 0.0353,
+   "total_s": 2.3089
+  },
+  {
+   "function": "build/runtime/product/inference/runtimes/router/service_orig.py:1004 App._infer",
+   "calls": 2865,
+   "own_s": 0.0363,
+   "total_s": 1.9101
+  },
+  {
+   "function": "build/runtime/product/inference/runtimes/router/kev_http.py:336 respond_json",
+   "calls": 2865,
+   "own_s": 0.0215,
+   "total_s": 1.1737
+  },
+  {
+   "function": "~/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/asyncio/selector_events.py:969 _SelectorSocketTransport._read_ready",
+   "calls": 2901,
+   "own_s": 0.0049,
+   "total_s": 1.1033
+  },
+  {
+   "function": "~/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/asyncio/selector_events.py:1009 _SelectorSocketTransport._read_ready__data_received",
+   "calls": 2901,
+   "own_s": 0.009,
+   "total_s": 1.0983
+  },
+  {
+   "function": ".venv/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py:447 RequestResponseCycle.send",
+   "calls": 5734,
+   "own_s": 0.0611,
+   "total_s": 1.0963
+  },
+  {
+   "function": ".venv/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py:174 H11Protocol.handle_events",
+   "calls": 5733,
+   "own_s": 0.1053,
+   "total_s": 1.0831
+  },
+  {
+   "function": ".venv/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py:168 H11Protocol.data_received",
+   "calls": 2866,
+   "own_s": 0.0102,
+   "total_s": 1.0482
+  },
+  {
+   "function": "build/runtime/product/inference/runtimes/router/stage_times.py:42 Batcher.run_batch",
+   "calls": 716,
+   "own_s": 0.009,
+   "total_s": 0.992
+  },
+  {
+   "function": "build/runtime/product/inference/runtimes/router/service_orig.py:574 Batcher.run_batch",
+   "calls": 716,
+   "own_s": 0.0415,
+   "total_s": 0.9585
+  },
+  {
+   "function": ".venv/lib/python3.12/site-packages/h11/_connection.py:438 Connection.next_event",
+   "calls": 14329,
+   "own_s": 0.0633,
+   "total_s": 0.8143
+  },
+  {
+   "function": "build/runtime/product/inference/runtimes/router/service_orig.py:269 Head.apply",
+   "calls": 2854,
+   "own_s": 0.0646,
+   "total_s": 0.6011
+  },
+  {
+   "function": "build/runtime/product/inference/runtimes/router/service_orig.py:714 validate",
+   "calls": 2865,
+   "own_s": 0.1989,
+   "total_s": 0.4869
+  },
+  {
+   "function": ".venv/lib/python3.12/site-packages/h11/_connection.py:410 Connection._extract_next_receive_event",
+   "calls": 14329,
+   "own_s": 0.0399,
+   "total_s": 0.4867
+  },
+  {
+   "function": "build/runtime/product/inference/runtimes/router/service_orig.py:1018 render_and_run",
+   "calls": 2865,
+   "own_s": 0.0269,
+   "total_s": 0.4832
+  },
+  {
+   "function": ".venv/lib/python3.12/site-packages/h11/_connection.py:272 Connection._process_event",
+   "calls": 17232,
+   "own_s": 0.0823,
+   "total_s": 0.4435
+  },
+  {
+   "function": ".venv/lib/python3.12/site-packages/h11/_connection.py:517 Connection.send",
+   "calls": 8636,
+   "own_s": 0.0207,
+   "total_s": 0.4173
+  },
+  {
+   "function": ".venv/lib/python3.12/site-packages/h11/_connection.py:544 Connection.send_with_data_passthrough",
+   "calls": 8636,
+   "own_s": 0.0342,
+   "total_s": 0.39
+  },
+  {
+   "function": ".venv/lib/python3.12/site-packages/torch/nn/modules/module.py:1783 Sequential._wrapped_call_impl",
+   "calls": 14270,
+   "own_s": 0.0341,
+   "total_s": 0.3649
+  },
+  {
+   "function": ".venv/lib/python3.12/site-packages/torch/nn/modules/module.py:1791 Sequential._call_impl",
+   "calls": 14270,
+   "own_s": 0.0506,
+   "total_s": 0.3571
+  },
+  {
+   "function": ".venv/lib/python3.12/site-packages/h11/_readers.py:75 maybe_read_from_IDLE_client",
+   "calls": 5733,
+   "own_s": 0.0281,
+   "total_s": 0.3486
+  },
+  {
+   "function": ".venv/lib/python3.12/site-packages/torch/nn/modules/container.py:254 Sequential.forward",
+   "calls": 2854,
+   "own_s": 0.0304,
+   "total_s": 0.3428
+  },
+  {
+   "function": "build/runtime/product/inference/runtimes/router/stage_times.py:50 finish",
+   "calls": 2865,
+   "own_s": 0.0149,
+   "total_s": 0.3311
+  }
+ ]
+}

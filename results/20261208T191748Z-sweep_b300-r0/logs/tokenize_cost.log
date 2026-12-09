@@ -1,0 +1,3 @@
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1096.49it/s]
+1k {'prompts': 16, 'tokens': 1221, 'identical_ids': True, 'render_ms': 0.0105, 'prompt_ids_ms': 2.0195, 'render_plus_plain_tokenize_ms': 1.7457, 'rendered_chars': 7495}
+4k {'prompts': 16, 'tokens': 4855, 'identical_ids': True, 'render_ms': 0.0177, 'prompt_ids_ms': 7.9898, 'render_plus_plain_tokenize_ms': 6.8315, 'rendered_chars': 29894}

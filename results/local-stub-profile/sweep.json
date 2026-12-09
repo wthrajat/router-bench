@@ -1,0 +1,66 @@
+{
+ "environment": {
+  "python": "3.12.16",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "cpu_count": 14,
+  "cpu_affinity": null,
+  "httpx": "0.29.0"
+ },
+ "arms": {
+  "stub": "stub"
+ },
+ "config": {
+  "runtime": "build/runtime/product/inference/runtimes/router",
+  "out": "results/local-stub-profile",
+  "arms": "stub",
+  "passes": "1",
+  "seconds": "8.0",
+  "ramp": "1.0",
+  "c1k": "16",
+  "c4k": "",
+  "server_args": "--device cpu --dtype float32 --allow-slow-kernels",
+  "startup_timeout": "1500.0",
+  "budget_seconds": "0.0",
+  "profile_arm": "stub",
+  "httpx_check": "0"
+ },
+ "servers": {
+  "stub": {
+   "startup_s": 14.1,
+   "warm": {
+    "first_request_ms": {
+     "n": 64,
+     "p50": 9.86,
+     "p90": 10.28,
+     "p99": 12.02,
+     "max": 53.73,
+     "mean": 10.59
+    },
+    "errors": 0
+   }
+  }
+ },
+ "pooled": {
+  "by_point": {
+   "stub/1k/c16": {
+    "latency_ms": {
+     "n": 1893,
+     "p50": 49.77,
+     "p90": 136.53,
+     "p99": 227.62,
+     "max": 393.78,
+     "mean": 67.26
+    },
+    "rps_per_pass": [
+     236.62
+    ],
+    "p99_per_pass": [
+     227.62
+    ]
+   }
+  },
+  "max_concurrency_p99_within_300ms": {
+   "stub": 16
+  }
+ }
+}

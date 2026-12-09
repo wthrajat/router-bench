@@ -1,0 +1,71 @@
+{
+ "phase": "phase3",
+ "run_id": "20261208T151344Z-phase3",
+ "first_started": 1796742828.5625184,
+ "env": {
+  "utc": "2026-12-08T15:13:53Z",
+  "python": "3.12.16",
+  "torch_cuda_transformers_triton_fla": "2.15.0+cu132 13.2 5.23.0 3.9.0 0.6.0",
+  "cpu_model": "unknown",
+  "cpu_count": 24,
+  "nvml": {
+   "identity": {
+    "name": "NVIDIA H100 80GB HBM3",
+    "uuid": "GPU-36ba07e3-f5e2-47f3-ecca-e20ae578fa6e",
+    "driver": "620.70.06",
+    "power_limit_w": 700.0
+   },
+   "power_w": 70.664,
+   "energy_counter_supported": true,
+   "idle_energy_mj_per_s": 70561
+  },
+  "nvidia_smi": "name, uuid, driver_version, clocks.max.sm [MHz], power.limit [W]\nNVIDIA H100 80GB HBM3, GPU-36ba07e3-f5e2-47f3-ecca-e20ae578fa6e, 620.70.06, 1980 MHz, 700.00 W",
+  "layout": {
+   "their_commit": "05b1b6e1c935bfc7be14d6d1061ca30c12ad2128",
+   "service_orig_sha256": "f54c12cddda3408686aabf467886670467728d8a020ad584cfd9f88e2320f093",
+   "variants_sha256": "55ea1952d630a729b11eb0cfe947b94045d76e865967e74824641588c768ad9a",
+   "wrapper_sha256": "398b06ec64ce638cee0e23e92755072587d8655ba9b6d452f5d62521118a7dde",
+   "requirements_sha256": "5e44fec873a57003e6a22b202b0170ca85c38cbb8c40b0a54b86e83430fc6281"
+  }
+ },
+ "steps": [
+  {
+   "step": "parity_baseline",
+   "exit": 1,
+   "seconds": 27.0,
+   "env": {
+    "ROUTER_GPU_PARITY": "1",
+    "HF_HOME": "/root/hf",
+    "ROUTER_VARIANT": ""
+   },
+   "log_tail": "yers.{15, 19, 23}.self_attn.k_proj.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.k_norm.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.q_norm.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.A_log              | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.q_proj.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.v_proj.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.o_proj.weight                                | UNEXPECTED |  | \n\nNotes:\n- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\ntest_all_prompts_through_the_batcher (test_gpu_parity.FeatureParityTests.test_all_prompts_through_the_batcher) ... [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n/usr/local/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.\n  warn_once(FP_FUSION_DEFAULT_WARNING)\nERROR\ntest_each_prompt_alone (test_gpu_parity.FeatureParityTests.test_each_prompt_alone) ... ok\ntest_runtime_logits_match_the_trainers_end_to_end (test_gpu_parity.FeatureParityTests.test_runtime_logits_match_the_trainers_end_to_end)\nThe recipe's fitted head (fixtures/head_parity.json) on the runtime's own backbone ... ok\ntest_token_ids_match_the_recipe (test_gpu_parity.FeatureParityTests.test_token_ids_match_the_recipe) ... ok\n\n======================================================================\nERROR: test_all_prompts_through_the_batcher (test_gpu_parity.FeatureParityTests.test_all_prompts_through_the_batcher)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/runtime/product/inference/runtimes/router/test_gpu_parity.py\", line 107, in test_all_prompts_through_the_batcher\n    self.check([f.result(0) for f in futures], \"batched\")\n                ^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/concurrent/futures/_base.py\", line 449, in result\n    return self.__get_result()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/concurrent/futures/_base.py\", line 401, in __get_result\n    raise self._exception\nrouter_service_orig.Busy: the router waited too long for the GPU\n\n----------------------------------------------------------------------\nRan 4 tests in 25.967s\n\nFAILED (errors=1)\n"
+  },
+  {
+   "step": "parity_nomask+lastlayer",
+   "exit": 0,
+   "seconds": 11.3,
+   "env": {
+    "ROUTER_GPU_PARITY": "1",
+    "HF_HOME": "/root/hf",
+    "ROUTER_VARIANT": "nomask,lastlayer"
+   },
+   "log_tail": "  | UNEXPECTED |  | \nmodel.language_model.layers.{12...23}.post_attention_layernorm.weight                           | UNEXPECTED |  | \nmodel.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.out_proj.weight    | UNEXPECTED |  | \nmodel.language_model.layers.{12...23}.mlp.up_proj.weight                                        | UNEXPECTED |  | \nmodel.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.in_proj_a.weight   | UNEXPECTED |  | \nmodel.language_model.layers.{12...23}.input_layernorm.weight                                    | UNEXPECTED |  | \nmodel.language_model.layers.{12...23}.mlp.gate_proj.weight                                      | UNEXPECTED |  | \nmodel.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.dt_bias            | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.k_proj.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.k_norm.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.q_norm.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.A_log              | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.q_proj.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.v_proj.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.o_proj.weight                                | UNEXPECTED |  | \n\nNotes:\n- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\ntest_all_prompts_through_the_batcher (test_gpu_parity.FeatureParityTests.test_all_prompts_through_the_batcher) ... [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n/usr/local/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.\n  warn_once(FP_FUSION_DEFAULT_WARNING)\nok\ntest_each_prompt_alone (test_gpu_parity.FeatureParityTests.test_each_prompt_alone) ... ok\ntest_runtime_logits_match_the_trainers_end_to_end (test_gpu_parity.FeatureParityTests.test_runtime_logits_match_the_trainers_end_to_end)\nThe recipe's fitted head (fixtures/head_parity.json) on the runtime's own backbone ... ok\ntest_token_ids_match_the_recipe (test_gpu_parity.FeatureParityTests.test_token_ids_match_the_recipe) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 10.151s\n\nOK\n"
+  },
+  {
+   "step": "profile_graphs",
+   "exit": 0,
+   "seconds": 81.4,
+   "env": {},
+   "log_tail": " 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.conv1d.weight      | UNEXPECTED |  | \nmodel.language_model.layers.{12...23}.mlp.down_proj.weight                                      | UNEXPECTED |  | \nmodel.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.in_proj_z.weight   | UNEXPECTED |  | \nmodel.language_model.layers.{12...23}.post_attention_layernorm.weight                           | UNEXPECTED |  | \nmodel.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.out_proj.weight    | UNEXPECTED |  | \nmodel.language_model.layers.{12...23}.mlp.up_proj.weight                                        | UNEXPECTED |  | \nmodel.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.in_proj_a.weight   | UNEXPECTED |  | \nmodel.language_model.layers.{12...23}.input_layernorm.weight                                    | UNEXPECTED |  | \nmodel.language_model.layers.{12...23}.mlp.gate_proj.weight                                      | UNEXPECTED |  | \nmodel.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.dt_bias            | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.k_proj.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.k_norm.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.q_norm.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.A_log              | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.q_proj.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.v_proj.weight                                | UNEXPECTED |  | \nmodel.language_model.layers.{15, 19, 23}.self_attn.o_proj.weight                                | UNEXPECTED |  | \n\nNotes:\n- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n/usr/local/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.\n  warn_once(FP_FUSION_DEFAULT_WARNING)\n{\"1x2000\": {\"nomask\": 13.74, \"nomask+graphs\": 10.66, \"nomask+lastlayer+graphs\": 10.33}}\n{\"1x8000\": {\"nomask\": 45.1, \"nomask+graphs\": 43.46, \"nomask+lastlayer+graphs\": 41.37}}\n{\"2x1000\": {\"nomask\": 16.5, \"nomask+graphs\": 11.77, \"nomask+lastlayer+graphs\": 11.42}}\n{\"4x1000\": {\"nomask\": 24.65, \"nomask+graphs\": 23.09, \"nomask+lastlayer+graphs\": 22.16}}\n"
+  },
+  {
+   "step": "http_graphs",
+   "exit": 0,
+   "seconds": 256.5,
+   "env": {
+    "ROUTER_VARIANT": "nomask,lastlayer,graphs"
+   },
+   "log_tail": "ready in 48s\n{\"concurrency\": 1, \"requests\": 64, \"errors\": {}, \"p50_ms\": 24.6, \"p99_ms\": 28.1, \"mean_tokens\": 1229, \"rps\": 43.2, \"prompt\": \"1k\"}\n{\"concurrency\": 8, \"requests\": 64, \"errors\": {}, \"p50_ms\": 73.9, \"p99_ms\": 324.5, \"mean_tokens\": 1228, \"rps\": 66.1, \"prompt\": \"1k\"}\n{\"concurrency\": 32, \"requests\": 256, \"errors\": {}, \"p50_ms\": 450.0, \"p99_ms\": 2695.8, \"mean_tokens\": 1229, \"rps\": 48.0, \"prompt\": \"1k\"}\n{\"concurrency\": 128, \"requests\": 1024, \"errors\": {}, \"p50_ms\": 2626.5, \"p99_ms\": 14797.0, \"mean_tokens\": 1229, \"rps\": 35.3, \"prompt\": \"1k\"}\n{\"concurrency\": 1, \"requests\": 48, \"errors\": {}, \"p50_ms\": 45.7, \"p99_ms\": 53.5, \"mean_tokens\": 4854, \"rps\": 21.0, \"prompt\": \"4k\"}\n{\"concurrency\": 8, \"requests\": 48, \"errors\": {}, \"p50_ms\": 54.8, \"p99_ms\": 1156.6, \"mean_tokens\": 4849, \"rps\": 34.7, \"prompt\": \"4k\"}\n{\"concurrency\": 32, \"requests\": 128, \"errors\": {}, \"p50_ms\": 608.4, \"p99_ms\": 2989.5, \"mean_tokens\": 4850, \"rps\": 34.3, \"prompt\": \"4k\"}\n{\"concurrency\": 128, \"requests\": 512, \"errors\": {}, \"p50_ms\": 2861.5, \"p99_ms\": 13733.2, \"mean_tokens\": 4852, \"rps\": 31.4, \"prompt\": \"4k\"}\n{\"light_alone\": {\"concurrency\": 1, \"requests\": 40, \"errors\": {}, \"p50_ms\": 19.2, \"p99_ms\": 22.8, \"mean_tokens\": 1229, \"rps\": 50.4}, \"light_during_flood\": {\"concurrency\": 1, \"requests\": 40, \"errors\": {}, \"p50_ms\": 2849.6, \"p99_ms\": 15131.5, \"mean_tokens\": 1229, \"rps\": 0.3}, \"heavy_flood\": {\"concurrency\": 128, \"requests\": 4397, \"errors\": {}, \"p50_ms\": 2931.9, \"p99_ms\": 17071.3, \"mean_tokens\": 4852, \"rps\": 31.3}}\n"
+  }
+ ]
+}

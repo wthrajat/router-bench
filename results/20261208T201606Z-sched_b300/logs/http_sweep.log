@@ -1,0 +1,40 @@
+baseline ready in 18.2s
+baseline_age ready in 12.0s
+baseline_sfq ready in 12.0s
+baseline 1k c=12  pass 0:   134.3 req/s  p50 69.24  p99 275.39  errors {}  head loads 0.0
+baseline_age 1k c=12  pass 0:   131.2 req/s  p50 70.24  p99 285.77  errors {}  head loads 0.0
+baseline_sfq 1k c=12  pass 0:   136.9 req/s  p50 70.41  p99 236.99  errors {}  head loads 0.0
+baseline_age 1k c=16  pass 0:   132.4 req/s  p50 72.14  p99 445.93  errors {}  head loads 0.0
+baseline_sfq 1k c=16  pass 0:   130.4 req/s  p50 93.14  p99 402.29  errors {}  head loads 0.0
+baseline 1k c=16  pass 0:   140.8 req/s  p50 70.25  p99 435.07  errors {}  head loads 0.0
+baseline_sfq 1k c=24  pass 0:   128.8 req/s  p50 134.75  p99 821.49  errors {}  head loads 0.0
+baseline 1k c=24  pass 0:   131.6 req/s  p50 89.57  p99 948.86  errors {}  head loads 0.0
+baseline_age 1k c=24  pass 0:   128.4 req/s  p50 89.29  p99 1039.04  errors {}  head loads 0.0
+baseline 4k c=16  pass 0:    44.5 req/s  p50 45.32  p99 1793.34  errors {'503': 5}  head loads 0.0
+baseline_age 4k c=16  pass 0:    44.9 req/s  p50 66.48  p99 1777.31  errors {'503': 7}  head loads 0.0
+baseline_sfq 4k c=16  pass 0:    44.6 req/s  p50 263.31  p99 1269.53  errors {}  head loads 0.0
+baseline_age 1k-pinned c=16  pass 0:   130.5 req/s  p50 119.6  p99 160.14  errors {}  head loads 0.0
+baseline_sfq 1k-pinned c=16  pass 0:   128.2 req/s  p50 124.32  p99 165.27  errors {}  head loads 0.0
+baseline 1k-pinned c=16  pass 0:   132.8 req/s  p50 62.78  p99 96.44  errors {'503': 56}  head loads 0.0
+baseline_sfq 1k-pinned c=24  pass 0:   133.1 req/s  p50 180.51  p99 224.48  errors {}  head loads 0.0
+baseline 1k-pinned c=24  pass 0:   132.5 req/s  p50 62.78  p99 124.41  errors {'503': 112}  head loads 0.0
+baseline_age 1k-pinned c=24  pass 0:   128.5 req/s  p50 186.35  p99 216.15  errors {}  head loads 0.0
+baseline 1k c=12  pass 1:   135.6 req/s  p50 67.61  p99 308.95  errors {}  head loads 0.0
+baseline_age 1k c=12  pass 1:   135.6 req/s  p50 67.78  p99 312.3  errors {}  head loads 0.0
+baseline_sfq 1k c=12  pass 1:   134.8 req/s  p50 71.68  p99 225.87  errors {}  head loads 0.0
+baseline_age 1k c=16  pass 1:   134.2 req/s  p50 71.43  p99 457.74  errors {}  head loads 0.0
+baseline_sfq 1k c=16  pass 1:   140.0 req/s  p50 87.84  p99 360.49  errors {}  head loads 0.0
+baseline 1k c=16  pass 1:   135.5 req/s  p50 70.62  p99 452.79  errors {}  head loads 0.0
+baseline_sfq 1k c=24  pass 1:   136.4 req/s  p50 136.04  p99 528.04  errors {}  head loads 0.0
+baseline 1k c=24  pass 1:   142.0 req/s  p50 82.26  p99 768.13  errors {}  head loads 0.0
+baseline_age 1k c=24  pass 1:   132.3 req/s  p50 89.43  p99 845.89  errors {}  head loads 0.0
+baseline 4k c=16  pass 1:    46.3 req/s  p50 43.68  p99 1907.04  errors {'503': 12}  head loads 0.0
+baseline_age 4k c=16  pass 1:    46.3 req/s  p50 65.44  p99 1867.34  errors {'503': 5}  head loads 0.0
+baseline_sfq 4k c=16  pass 1:    46.5 req/s  p50 255.45  p99 1311.89  errors {}  head loads 0.0
+baseline_age 1k-pinned c=16  pass 1:   133.5 req/s  p50 116.68  p99 156.23  errors {}  head loads 0.0
+baseline_sfq 1k-pinned c=16  pass 1:   131.9 req/s  p50 120.42  p99 162.89  errors {}  head loads 0.0
+baseline 1k-pinned c=16  pass 1:   134.4 req/s  p50 62.26  p99 95.07  errors {'503': 56}  head loads 0.0
+baseline_sfq 1k-pinned c=24  pass 1:   135.6 req/s  p50 176.97  p99 223.82  errors {}  head loads 0.0
+baseline 1k-pinned c=24  pass 1:   136.9 req/s  p50 59.82  p99 357.01  errors {'503': 112}  head loads 0.0
+baseline_age 1k-pinned c=24  pass 1:   134.8 req/s  p50 177.69  p99 205.78  errors {}  head loads 0.0
+{"300ms": {"baseline": {"max_concurrency": 12, "all_measured_levels_passed": false, "levels": [12, 16, 24]}, "baseline_age": {"max_concurrency": 12, "all_measured_levels_passed": false, "levels": [12, 16, 24]}, "baseline_sfq": {"max_concurrency": 12, "all_measured_levels_passed": false, "levels": [12, 16, 24]}}, "170ms": {"baseline": {"max_concurrency": 0, "all_measured_levels_passed": false, "levels": [12, 16, 24]}, "baseline_age": {"max_concurrency": 0, "all_measured_levels_passed": false, "levels": [12, 16, 24]}, "baseline_sfq": {"max_concurrency": 0, "all_measured_levels_passed": false, "levels": [12, 16, 24]}}}

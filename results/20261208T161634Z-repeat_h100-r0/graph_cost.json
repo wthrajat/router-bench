@@ -1,0 +1,22 @@
+{
+ "after_load": {
+  "allocated_gib": 2.2262282371520996,
+  "reserved_gib": 2.265625,
+  "peak_allocated_gib": 2.2262282371520996
+ },
+ "baseline_warm": {
+  "seconds": 6.945300340652466,
+  "shapes": 62,
+  "allocated_gib": 2.2262282371520996,
+  "reserved_gib": 20.42578125,
+  "peak_allocated_gib": 4.5580153465271
+ },
+ "full_warm_with_graphs": {
+  "seconds": 30.996915340423584,
+  "shapes": 218,
+  "graphs": 194,
+  "allocated_gib": 2.237917423248291,
+  "reserved_gib": 26.640625,
+  "peak_allocated_gib": 4.569461345672607
+ }
+}
