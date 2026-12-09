@@ -41,9 +41,17 @@ Containers run as root on Modal's gVisor hosts, and the bench client shares the 
 | 16 x 4,096 | 215.9 -> 147.9 ms, 1.46x [1.45-1.47] | 371.4 -> 260.3 ms, 1.43x |
 
 Stock runs per host: main first, the fast bundle with `ROUTER_FAST_FORWARD=off` in the middle,
-main again last; they agree within 0-7%. Which change does what (B300, main to each variant):
-no mask + last layer 1.04-1.07x everywhere; plus the kernel 1.11x single, 1.45-1.47x batches;
-plus graphs 6.3x at 1x128, 3.2x at 1x1024, 1.05-1.08x batches.
+main again last; they agree within 0-7%. Which change does what (B300 medians, ms):
+
+| Shape | stock | no mask + last layer | plus kernel | plus graphs | all four |
+|---|---|---|---|---|---|
+| 1 x 128 | 13.11 | 12.93 | 12.43 | 2.22 | 2.14 |
+| 1 x 1,024 | 13.09 | 13.13 | 12.53 | 4.30 | 3.75 |
+| 8 x 1,024 | 28.05 | 26.88 | 19.38 | 26.09 | 18.45 |
+| 16 x 4,096 | 215.93 | 206.34 | 148.16 | 206.29 (eager) | 147.94 |
+
+No mask + last layer, against the stock median per host: 1.04-1.05x on long prompts and
+batches on both GPUs, nothing measurable on short ones (0.96-1.04x, inside host drift).
 
 ### Exactness: their test_gpu_parity.py, unchanged
 H100: 4/4 for main and fast on both hosts. B300: the three feature checks pass for both on every

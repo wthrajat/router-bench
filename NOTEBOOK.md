@@ -975,6 +975,9 @@ median across hosts [range]:
 - Ablation (the main to variant ratio, B300 median). nomask+lastlayer: 1.04-1.07x everywhere.
   Plus kernel: 1.11x single, 1.45-1.47x batches. Plus graphs: 6.3x at 1x128, 3.2x at 1x1024,
   1.05-1.08x batches. The same split as before: graphs for single requests, the kernel for batches.
+  Correction (same day): against the median of the three stock runs per host instead of main's
+  first run, nomask+lastlayer is 1.04-1.05x on long prompts and batches on both GPUs and nothing
+  measurable on short ones (0.96-1.04x). Main's first run was the slowest on two B300 hosts.
 - `ROUTER_FAST_FORWARD=off` matches main within host drift at every shape (P2: hit, within 0-7%;
   main against main_again shows the same drift).
 - Peak allocated memory is 6.89 GiB for both, by their script's measure.
