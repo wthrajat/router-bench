@@ -1,0 +1,32 @@
+{
+ "run_id": "20261209T133634Z-live_load_dry_load_l4-r0",
+ "plan": "load_dry",
+ "first_started": 1796823539.1841264,
+ "env": {
+  "utc": "2026-12-09T13:38:59Z",
+  "gpu": "name, uuid, driver_version, memory.total [MiB], power.limit [W]\nNVIDIA L4, GPU-0e340790-e29d-b27c-c9d8-679e4558da2a, 620.70.06, 23034 MiB, 72.00 W",
+  "cpu_model": "unknown",
+  "cpus_usable": 12,
+  "cgroup_cpu_max": "unavailable",
+  "bundle_python": "3.12.13 2.15.0+cu132 13.2 5.23.0 3.9.0 0.6.0",
+  "gpu_uuid": "GPU-0e340790-e29d-b27c-c9d8-679e4558da2a"
+ },
+ "steps": [
+  {
+   "step": "load_main",
+   "arm": "main",
+   "exit": 0,
+   "seconds": 294.0,
+   "env": {},
+   "log_tail": "{\"ready\": 210, \"server_affinity\": [0, 1, 2, 3, 4, 5, 6, 7]}\n{\"requests\": 20, \"errors\": {}, \"rps\": 13.5, \"p50_ms\": 68.5, \"p90_ms\": 69.5, \"p99_ms\": 110.5, \"p99.9_ms\": 110.5, \"max_ms\": 110.5, \"concurrency\": 1}\n{\"requests\": 120, \"errors\": {}, \"rps\": 14.3, \"p50_ms\": 518.4, \"p90_ms\": 713.4, \"p99_ms\": 821.6, \"p99.9_ms\": 892.8, \"max_ms\": 892.8, \"concurrency\": 8}\n{\"requests\": 153, \"errors\": {\"503\": 7}, \"rps\": 14.2, \"p50_ms\": 707.3, \"p90_ms\": 1770.4, \"p99_ms\": 2169.0, \"p99.9_ms\": 2176.3, \"max_ms\": 2176.3, \"concurrency\": 16}\n{\"requests\": 126, \"errors\": {\"503\": 34}, \"rps\": 14.1, \"p50_ms\": 1067.7, \"p90_ms\": 2060.7, \"p99_ms\": 2335.4, \"p99.9_ms\": 2392.3, \"max_ms\": 2392.3, \"concurrency\": 32}\n{\"tiebreak_pass\": 0, \"answered\": [31, 30, 29, 28, 27, 27, 27, 26, 1, 1, 1, 1, 1, 1, 1, 1], \"errors\": [0, 0, 0, 0, 0, 0, 0, 0, 6, 6, 6, 6, 6, 6, 6, 6]}\n{\"tiebreak_pass\": 1, \"answered\": [31, 31, 29, 29, 27, 27, 26, 26, 2, 1, 1, 1, 1, 1, 1, 1], \"errors\": [0, 0, 0, 0, 0, 0, 0, 0, 6, 6, 6, 6, 6, 6, 6, 6]}\n"
+  },
+  {
+   "step": "load_fast",
+   "arm": "fast",
+   "exit": 0,
+   "seconds": 373.5,
+   "env": {},
+   "log_tail": "{\"ready\": 296, \"server_affinity\": [0, 1, 2, 3, 4, 5, 6, 7]}\n{\"requests\": 20, \"errors\": {}, \"rps\": 15.8, \"p50_ms\": 58.0, \"p90_ms\": 59.0, \"p99_ms\": 97.0, \"p99.9_ms\": 97.0, \"max_ms\": 97.0, \"concurrency\": 1}\n{\"requests\": 120, \"errors\": {}, \"rps\": 18.3, \"p50_ms\": 403.9, \"p90_ms\": 560.2, \"p99_ms\": 646.7, \"p99.9_ms\": 682.6, \"max_ms\": 682.6, \"concurrency\": 8}\n{\"requests\": 156, \"errors\": {\"503\": 4}, \"rps\": 18.3, \"p50_ms\": 555.9, \"p90_ms\": 1477.6, \"p99_ms\": 2014.6, \"p99.9_ms\": 2329.2, \"max_ms\": 2329.2, \"concurrency\": 16}\n{\"requests\": 140, \"errors\": {\"503\": 20}, \"rps\": 18.0, \"p50_ms\": 1041.6, \"p90_ms\": 2157.9, \"p99_ms\": 2331.9, \"p99.9_ms\": 2470.8, \"max_ms\": 2470.8, \"concurrency\": 32}\n{\"tiebreak_pass\": 0, \"answered\": [17, 18, 17, 19, 20, 18, 19, 20, 19, 18, 17, 18, 17, 18, 19, 18], \"errors\": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}\n{\"tiebreak_pass\": 1, \"answered\": [18, 20, 18, 20, 18, 18, 17, 20, 17, 19, 18, 18, 18, 18, 18, 18], \"errors\": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}\n"
+  }
+ ]
+}

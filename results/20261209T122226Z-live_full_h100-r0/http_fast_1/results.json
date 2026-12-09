@@ -1,0 +1,117 @@
+{
+ "http": [
+  {
+   "concurrency": 1,
+   "requests": 64,
+   "errors": {},
+   "p50_ms": 20.0,
+   "p99_ms": 22.9,
+   "mean_tokens": 1229,
+   "rps": 53.3,
+   "prompt": "1k"
+  },
+  {
+   "concurrency": 8,
+   "requests": 64,
+   "errors": {},
+   "p50_ms": 56.0,
+   "p99_ms": 534.8,
+   "mean_tokens": 1228,
+   "rps": 81.3,
+   "prompt": "1k"
+  },
+  {
+   "concurrency": 32,
+   "requests": 256,
+   "errors": {},
+   "p50_ms": 325.1,
+   "p99_ms": 1662.8,
+   "mean_tokens": 1229,
+   "rps": 67.3,
+   "prompt": "1k"
+  },
+  {
+   "concurrency": 128,
+   "requests": 1024,
+   "errors": {},
+   "p50_ms": 1750.0,
+   "p99_ms": 8884.1,
+   "mean_tokens": 1230,
+   "rps": 53.7,
+   "prompt": "1k"
+  },
+  {
+   "concurrency": 1,
+   "requests": 48,
+   "errors": {},
+   "p50_ms": 37.0,
+   "p99_ms": 42.1,
+   "mean_tokens": 4854,
+   "rps": 26.2,
+   "prompt": "4k"
+  },
+  {
+   "concurrency": 8,
+   "requests": 48,
+   "errors": {},
+   "p50_ms": 69.1,
+   "p99_ms": 530.4,
+   "mean_tokens": 4848,
+   "rps": 41.7,
+   "prompt": "4k"
+  },
+  {
+   "concurrency": 32,
+   "requests": 128,
+   "errors": {},
+   "p50_ms": 600.7,
+   "p99_ms": 1978.4,
+   "mean_tokens": 4851,
+   "rps": 41.2,
+   "prompt": "4k"
+  },
+  {
+   "concurrency": 128,
+   "requests": 509,
+   "errors": {
+    "503": 3
+   },
+   "p50_ms": 2183.4,
+   "p99_ms": 10062.9,
+   "mean_tokens": 4851,
+   "rps": 40.0,
+   "prompt": "4k"
+  }
+ ],
+ "fairness": {
+  "light_alone": {
+   "concurrency": 1,
+   "requests": 40,
+   "errors": {},
+   "p50_ms": 16.2,
+   "p99_ms": 19.6,
+   "mean_tokens": 1229,
+   "rps": 60.5
+  },
+  "light_during_flood": {
+   "concurrency": 1,
+   "requests": 40,
+   "errors": {},
+   "p50_ms": 2011.4,
+   "p99_ms": 13600.7,
+   "mean_tokens": 1229,
+   "rps": 0.3
+  },
+  "heavy_flood": {
+   "concurrency": 128,
+   "requests": 6038,
+   "errors": {},
+   "p50_ms": 2160.7,
+   "p99_ms": 13199.1,
+   "mean_tokens": 4852,
+   "rps": 41.9
+  }
+ },
+ "metrics": "# TYPE router_active gauge\nrouter_active 0\n# TYPE router_busy gauge\nrouter_busy 0\n# TYPE router_busy_rejections_total counter\nrouter_busy_rejections_total 0\n# TYPE router_heads gauge\nrouter_heads 64\n# TYPE router_head_loads_total counter\nrouter_head_loads_total 64\n# TYPE router_head_load_failures_total counter\nrouter_head_load_failures_total 0\n# TYPE router_head_bytes gauge\nrouter_head_bytes 135724536\n# TYPE router_queued gauge\nrouter_queued 0\n# TYPE router_queued_tenants gauge\nrouter_queued_tenants 0\n# TYPE router_queue_rejections_total counter\nrouter_queue_rejections_total{reason=\"full\"} 0\nrouter_queue_rejections_total{reason=\"tenant\"} 0\n# TYPE router_queue_timeouts_total counter\nrouter_queue_timeouts_total 3\n# TYPE router_batches_total counter\nrouter_batches_total 8220\n# TYPE router_batched_requests_total counter\nrouter_batched_requests_total 8312\n# TYPE router_forward_passes_total counter\nrouter_forward_passes_total 8229\n# TYPE router_tokens_total counter\nrouter_tokens_total{kind=\"real\"} 34865114\nrouter_tokens_total{kind=\"padded\"} 36759488\n",
+ "startup_seconds": 234
+}

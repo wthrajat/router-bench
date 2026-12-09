@@ -1,0 +1,95 @@
+{
+ "layer": 12,
+ "rows": [
+  {
+   "batch": 1,
+   "tokens": 128,
+   "first_ms": 1628.4,
+   "p50_ms": 12.93,
+   "min_ms": 12.87,
+   "tok_per_s": 9897
+  },
+  {
+   "batch": 1,
+   "tokens": 512,
+   "first_ms": 92.7,
+   "p50_ms": 13.04,
+   "min_ms": 12.99,
+   "tok_per_s": 39269
+  },
+  {
+   "batch": 1,
+   "tokens": 1024,
+   "first_ms": 93.3,
+   "p50_ms": 13.13,
+   "min_ms": 13.05,
+   "tok_per_s": 78006
+  },
+  {
+   "batch": 1,
+   "tokens": 2048,
+   "first_ms": 94.4,
+   "p50_ms": 13.21,
+   "min_ms": 13.12,
+   "tok_per_s": 155026
+  },
+  {
+   "batch": 1,
+   "tokens": 4096,
+   "first_ms": 92.6,
+   "p50_ms": 13.55,
+   "min_ms": 13.52,
+   "tok_per_s": 302367
+  },
+  {
+   "batch": 1,
+   "tokens": 8192,
+   "first_ms": 102.7,
+   "p50_ms": 25.25,
+   "min_ms": 25.22,
+   "tok_per_s": 324399
+  },
+  {
+   "batch": 8,
+   "tokens": 1024,
+   "first_ms": 99.5,
+   "p50_ms": 26.86,
+   "min_ms": 26.83,
+   "tok_per_s": 305031
+  },
+  {
+   "batch": 32,
+   "tokens": 1024,
+   "first_ms": 185.4,
+   "p50_ms": 102.58,
+   "min_ms": 102.53,
+   "tok_per_s": 319450
+  },
+  {
+   "batch": 64,
+   "tokens": 1024,
+   "first_ms": 212.6,
+   "p50_ms": 203.64,
+   "min_ms": 203.17,
+   "tok_per_s": 321821
+  },
+  {
+   "batch": 8,
+   "tokens": 4096,
+   "first_ms": 123.2,
+   "p50_ms": 103.12,
+   "min_ms": 103.06,
+   "tok_per_s": 317775
+  },
+  {
+   "batch": 16,
+   "tokens": 4096,
+   "first_ms": 236.0,
+   "p50_ms": 204.32,
+   "min_ms": 203.87,
+   "tok_per_s": 320748
+  }
+ ],
+ "new_shape_first_ms": 93.5,
+ "peak_mem_gib": 6.89
+}

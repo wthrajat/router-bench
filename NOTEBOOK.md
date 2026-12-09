@@ -890,3 +890,166 @@ workspace it served. Six such prompts fit in a batch (padded to 1,216 of 8,192 t
   top of nomask+lastlayer. "+24 s startup" was one H100 host (B300 host: ours 20.5 s vs theirs
   43.1 s); reserved memory +6.2 GiB (H100) and +8.3 GiB (B300). RESULTS.md now says so.
 
+
+---
+
+## 2026-12-09: Live-environment check (plan and predictions, before any run)
+Question: does the gain hold without our wrapper, in an environment as close to Gradiated's live
+setup as Modal allows? Every measured number so far came through `harness/service_wrapper.py`,
+which loads their unchanged service.py and swaps only the forward. The baseline went through the
+same wrapper with their own forward. Their own `forward_bench.py` on the same hosts matched their
+README. But it was never run as their bundle, in their image, with their settings and no wrapper.
+
+What changes (`harness/live_check.py`, `harness/live_bundle.py`, `harness/live_tiebreak.py`):
+- Code: three bundles built from git, no wrapper. `main` is their main at 67e8ce3c. `tiebreak`
+  is fork branch `batcher-tie-break`. `fast` is fork branch `router-1-faster`, the four changes
+  ported into their router folder (`fast_forward.py`, `gdn_conv.py`) and switched with
+  `ROUTER_FAST_FORWARD`.
+- Image: their gpu-base FROM (nvidia/cuda 13.0.3 devel, pinned digest) and its package line. The
+  old harness used debian_slim and the system Python.
+- Bundle: their Dockerfile's dependencies stage (uv 0.12.0, Python 3.12.13, hash-pinned
+  requirements) and package-stage COPY lines, then their vendor.py and verify-build.py.
+- Settings: their entrypoint's exports, with a fresh compile cache per version.
+- Allocation: 8 CPUs and 48 GiB as hard limits (ROUTER_ROLLOUT.md). The old runs reserved 8-10
+  CPUs without a cap.
+- Measurements: their forward_bench.py, shape_check.py, http_bench.py and test_gpu_parity.py,
+  unchanged. Plus one pattern (16 workspaces, one request in flight each), driven by
+  http_bench.py's own make_bundles and run.
+- Not copied: their host agent and tailscale (not on the runtime's path). Containers run as root.
+  Modal hosts are gVisor sandboxes, not their hosts, and the bench client shares the container.
+
+Port fix found while reading their scripts: shape_check.py calls `service.warm()` with default
+shapes, so graph capture must live in `warm()`, not only in `main()`; otherwise graphs would be
+captured during traffic. Fixed in router-1-faster (f84ac1f6).
+
+Predictions:
+- P1. forward_bench, 1x1024 p50, fast vs main: 2.4-4.8x on B300, 2.7-3.4x on H100.
+  16x4096: 1.5-1.65x on both.
+- P2. `ROUTER_FAST_FORWARD=off` on the fast bundle is within 3% of main at every shape.
+- P3. Their parity test passes for main and fast.
+- P4. shape_check: no slow passes for fast (every graph is captured in warm).
+- P5. http_bench, 1k prompts at concurrency 1: fast's p50 is 1.8-3x lower than main's.
+  Concurrency 8: fast's requests/s is higher. At 32 and 128 the client may cap both on Modal.
+- P6. Tie-break pattern on B300: main leaves 6-10 of 16 workspaces with no answers during the
+  load. tiebreak and fast answer all 16 within ±10% of each other.
+- P7. Startup: fast's warmup is longer than main's when caches are fresh (more shapes, graphs).
+- 2026-12-09T11:47:01 UTC: sha256 of the 48 lines ending at P7 (`tail -48` before this line): `43b56f53b2d3dc8ec41a3db1beb5e51d00d72988e476a1844a1560e6c093a8f2`, before any live run finished.
+
+## 2026-12-09: Live check, L4 dry run (run `20261209T115324Z-live_dry_l4-r0`)
+- The image builds from their CUDA base. All three bundles pass their own vendor.py and
+  verify-build.py. The bundle Python reports 3.12.13, torch 2.15.0+cu132, transformers 5.23.0,
+  triton 3.9.0, fla 0.6.0. The container sees 8 usable CPUs.
+- Their forward_bench, main to fast, on an L4: 1x128 29.3 to 9.3 ms (3.15x); 1x1024 1.15x;
+  batches 1.21-1.23x. An L4 is compute-bound early, so this only shows the steps work.
+- Their parity test: 3 of 4 pass for both versions, including the feature checks. The batched
+  check hits their 2 s queue timeout on an L4, as it did on slow hosts before. Not a feature failure.
+- shape_check on fast: warm in 184 s. Its "slow passes" are long single prompts (7k-33k tokens)
+  over their threshold, which is tuned for an H100. Not compile stalls. Read again on H100 and B300.
+- Tie-break pattern on an L4, one pass. main: workspaces 0-7 got 25-31 answers, 8-15 got 1-5.
+  tiebreak: 12-17 each. Both had 503s (56-64), because an L4 is too slow for 16 at once.
+
+## 2026-12-09: Live check, full runs (3 B300, 2 H100; runs `20261209T122226Z-live_full_*`)
+Each host: their image, bundle, entrypoint settings, 8 CPUs and 48 GiB as hard limits; their
+scripts; versions alternated in one container. Summaries: `results/live/b300.json`, `h100.json`.
+
+**Their forward_bench, no wrapper.** "Stock" is the median of three stock runs per host (main
+first, the fast bundle with ROUTER_FAST_FORWARD=off in the middle, main again last). They agree
+within 0-7% on each host; main's first run is the slowest on two B300 hosts. Speedup is the
+median across hosts [range]:
+
+| Shape | B300 stock -> fast | B300 | H100 stock -> fast | H100 |
+|---|---|---|---|---|
+| 1x128 | 13.11 -> 2.14 ms | **6.10x** [6.03-7.79] | 13.38 -> 2.41 ms | **5.55x** [5.43-5.67] |
+| 1x1024 | 13.09 -> 3.75 ms | **3.49x** [3.39-4.57] | 13.16 -> 4.98 ms | **2.64x** [2.59-2.69] |
+| 1x4096 | 14.08 -> 10.35 ms | 1.37x [1.36-1.68] | 23.12 -> 17.53 ms | 1.32x |
+| 1x8192 | 26.28 -> 19.97 ms | 1.32x | 44.91 -> 35.04 ms | 1.28x |
+| 8x1024 | 28.05 -> 18.45 ms | 1.52x | 48.52 -> 33.41 ms | 1.45x |
+| 16x4096 | 215.9 -> 147.9 ms | 1.46x [1.45-1.47] | 371.4 -> 260.3 ms | 1.43x |
+
+- **Correction to every earlier headline.** The B300 single-request gain is 3.5x, not 4.75x, and
+  the H100 gain is 2.6x, not 2.9x. Batches gain 1.42-1.52x, not 1.55-1.58x. The fast forward is
+  as fast as before (B300 1x1024 3.75 ms here, 3.82 ms before). Their stock forward is faster in
+  their own environment: 13.1 ms on B300 here, 18.2 ms in the old debian_slim image with the
+  system Python. So the old setup made the baseline slower than it is in their bundle.
+- The B300 host spread is real. The slowest host's stock forward was about 17 ms, so 4.6x there.
+- Ablation (the main to variant ratio, B300 median). nomask+lastlayer: 1.04-1.07x everywhere.
+  Plus kernel: 1.11x single, 1.45-1.47x batches. Plus graphs: 6.3x at 1x128, 3.2x at 1x1024,
+  1.05-1.08x batches. The same split as before: graphs for single requests, the kernel for batches.
+- `ROUTER_FAST_FORWARD=off` matches main within host drift at every shape (P2: hit, within 0-7%;
+  main against main_again shows the same drift).
+- Peak allocated memory is 6.89 GiB for both, by their script's measure.
+- First call of an unseen shape, no warmup (forward_bench's last line): B300 main 1.5-1.7 s, fast
+  1.3-1.5 s; H100 main 0.92-0.93 s, fast 1.67-1.80 s. A graph capture adds to the first call.
+  The server's warm() captures every class before serving, so traffic does not pay it.
+
+**Their parity test.** H100: 4/4 for main and fast on both hosts (P3 hit there). B300: the three
+feature checks pass for both on every host, but the batched check times out at their 2 s queue
+limit (`Busy`) for both, on every capped run. Two more B300 runs per version
+(`20261209T131852Z-live_parity_b300-*`): still the timeout, for both, on second runs too. Without
+the CPU cap (`20261209T132349Z-live_parity_b300_uncapped-*`), one host passes 4/4 for both on the
+second run; the other still times out for both. So on B300 that check is timing-sensitive in
+this setup for their main too. It is not a feature difference. P3: hit on H100, not settled on B300.
+
+**Their shape_check.** Fast: 0 slow passes on all 5 hosts (P4 hit). Main: one slow pass on every
+B300 host (1 row, width 3648, 1.36 s: an unwarmed shape compiling during traffic); 0 on H100.
+warm(): B300 main 52-57 s, fast 75-85 s; H100 main 48 s, fast 76-77 s (P7 hit: +23-28 s).
+
+**Their http_bench (64-512 requests per level).**
+- 1k at concurrency 1: B300 p50 27-34 ms to 13-21 ms, requests/s 30-38 to 55-63; H100 p50 24-30
+  ms to 20-21 ms, 33-38 to 53-54 requests/s. Per host, fast's p50 is 1.7-2.0x lower on B300 (P5
+  hit) and 1.25-1.45x lower on H100 (P5 miss: predicted 1.8-3x).
+- 1k at concurrency 8: fast's p50 is lower (48-56 ms against 68-91 ms on B300), but its "p99" is
+  higher: 249-780 ms against 129-162 ms (B300), 250-535 against 153-183 (H100). With 64 requests
+  at that level, "p99" is the second-slowest request, so this needs a test with more requests.
+- At 32 and 128, every version gives about 45-56 (B300) or 50-54 (H100) requests/s at 1k. That
+  is the client's ceiling in this container: the server ran about 1.0-1.06 requests per batch.
+- 4k: fast answers more at every level (B300 c=8 66-69 against 41-47 requests/s; H100 41 against
+  29), and on H100 main and tiebreak get 503s at 32 and 128 (5-10 and 60-119 per level) where fast
+  gets 0-4.
+
+**The tie-break pattern with their client.** No workspace went unanswered for any version on any
+host. Answers per workspace are uneven for every version, with more spread on main. Their client
+drives too little load here to fill the queue, so the pattern's condition (more waiting
+workspaces than fit in a batch, on a saturated server) never arises. P6: not tested by this run.
+The unit test on their code and the earlier B300 run with a faster client still show it.
+
+## 2026-12-09: Live check, load runs (3 B300, 2 H100; runs `20261209T135043Z-live_load_load_*`)
+`harness/live_load.py`: 12 CPUs per container, service.py pinned to CPUs 0-7 (router-1's
+production allocation), started exactly as http_bench.py starts it. The client is http_bench.py's
+own `run`, in 4 processes pinned to CPUs 8-11. Every latency is kept by wrapping http_bench's own
+`pct`. All 64 heads load before measuring. 400 requests at concurrency 1, 2,400 at 8, 3,200 at 16
+and 32. ~1.2k-token prompts. Summary: `results/live/load.json`. L4 dry run first (`...133634Z...`).
+
+**Random workspaces.** Per host, B300 (3) then H100 (2):
+
+| | main | fast |
+|---|---|---|
+| c=1 p50 | 27.7-29.4 ms; 23.4-25.5 ms | 14.2-14.6 ms; 14.9 ms |
+| c=1 requests/s | 26.6-28.4; 36.7-40.5 | 66.3-68.0; 63.0-63.8 |
+| c=8 p99 | 104-122 ms; 101-122 ms | 60-64 ms; 51-62 ms |
+| c=8 requests/s | 117-124; 105-110 | 183-203; 165-168 |
+| c=16 p90 / p99 | 299-306 / 506-549 ms; 349-373 / 649-675 ms | 92-126 / 141-205 ms; 182-186 / 292-294 ms |
+| c=16 requests/s | 108-114; 95-99 | 158-211; 158-160 |
+| c=32 p99 | 1.65-1.71 s; 1.56-1.87 s (7-10 503s) | 0.64-0.88 s; 1.01-1.02 s (0 503s) |
+
+- Peak requests/s per host: B300 124 / 117 / 124 against 211 / 183 / 200 (1.70x, 1.57x, 1.61x);
+  H100 105 / 110 against 165 / 168 (1.58x, 1.52x). Fast is near the 4 client processes' ceiling
+  (about 200-220 requests/s) on B300, so its B300 peak may be a little low.
+- **The c=8 "p99" from http_bench was the 64-request artifact.** With 2,400 requests, fast's p99
+  at c=8 is about half of main's on every host.
+- At 16 in flight (the rollout doc's limit), fast's p99 stays under 300 ms on every host. Main's
+  p90 is about 300 ms on B300 and 350-370 ms on H100.
+- Main and tiebreak have a ~1.5 s request at c=1 on every B300 host (p99.9; 1 in 400). Fast's
+  p99.9 there is 42-44 ms. This matches shape_check's slow pass on main: a shape the stock warmup
+  misses compiles during traffic. Fast's warm() visits every width class.
+- Fast at c=32 on two B300 hosts: p99.9 5.1-5.3 s and fewer requests/s than at 16 (137-148
+  against 158-163). Beyond the rollout limit and near the client's ceiling; not explained yet.
+- The tie-break change alone (tiebreak against main) does not move random-workspace tails: c=16
+  p99 on B300 565 / 525 / 604 against 512 / 549 / 506 ms, on H100 598 / 630 against 675 / 649 ms.
+
+**The tie-break pattern, with enough load (P6).** Answers per workspace in 15 s, two passes:
+- H100 main: workspaces 0-7 got 144-186. 8-15 got 1-13. Host r0, pass 0: exactly 1 each, plus 56
+  503s. tiebreak: 87-101 each. fast: 134-155 each. 0 errors for both.
+- B300 main: 0-7 got 165-228. 8-11 got 2-53. 12-15 got 1-2 on every pass of every host. 30-50
+  503s per pass. tiebreak: 98-113 each. fast: 126-199 each. 0 errors for both.
+- P6: hit. The faster forward on B300 lets a few of 8-11 slip in, so 4 are shut out instead of 8.

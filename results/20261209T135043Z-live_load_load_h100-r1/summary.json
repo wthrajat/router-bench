@@ -1,0 +1,40 @@
+{
+ "run_id": "20261209T135043Z-live_load_load_h100-r1",
+ "plan": "load",
+ "first_started": 1796824250.0740654,
+ "env": {
+  "utc": "2026-12-09T13:50:50Z",
+  "gpu": "name, uuid, driver_version, memory.total [MiB], power.limit [W]\nNVIDIA H100 80GB HBM3, GPU-2a5599b2-adf1-b82f-8f14-a16928ac3ba1, 620.70.06, 81559 MiB, 700.00 W",
+  "cpu_model": "unknown",
+  "cpus_usable": 12,
+  "cgroup_cpu_max": "unavailable",
+  "bundle_python": "3.12.13 2.15.0+cu132 13.2 5.23.0 3.9.0 0.6.0",
+  "gpu_uuid": "GPU-2a5599b2-adf1-b82f-8f14-a16928ac3ba1"
+ },
+ "steps": [
+  {
+   "step": "load_main",
+   "arm": "main",
+   "exit": 0,
+   "seconds": 261.2,
+   "env": {},
+   "log_tail": "{\"ready\": 124, \"server_affinity\": [0, 1, 2, 3, 4, 5, 6, 7]}\n{\"requests\": 400, \"errors\": {}, \"rps\": 40.5, \"p50_ms\": 23.4, \"p90_ms\": 27.4, \"p99_ms\": 34.9, \"p99.9_ms\": 73.0, \"max_ms\": 73.0, \"concurrency\": 1}\n{\"requests\": 2400, \"errors\": {}, \"rps\": 110.4, \"p50_ms\": 71.1, \"p90_ms\": 79.7, \"p99_ms\": 101.1, \"p99.9_ms\": 119.6, \"max_ms\": 123.9, \"concurrency\": 8}\n{\"requests\": 3200, \"errors\": {}, \"rps\": 99.1, \"p50_ms\": 102.5, \"p90_ms\": 349.4, \"p99_ms\": 649.3, \"p99.9_ms\": 815.0, \"max_ms\": 949.6, \"concurrency\": 16}\n{\"requests\": 3193, \"errors\": {\"503\": 7}, \"rps\": 99.6, \"p50_ms\": 121.7, \"p90_ms\": 772.1, \"p99_ms\": 1556.3, \"p99.9_ms\": 2030.3, \"max_ms\": 2043.0, \"concurrency\": 32}\n{\"tiebreak_pass\": 0, \"answered\": [186, 186, 180, 180, 175, 175, 174, 174, 4, 4, 4, 4, 2, 1, 1, 1], \"errors\": [0, 0, 0, 0, 0, 0, 0, 0, 6, 6, 6, 6, 7, 7, 7, 7]}\n{\"tiebreak_pass\": 1, \"answered\": [153, 152, 152, 150, 148, 147, 145, 144, 13, 12, 5, 2, 1, 1, 1, 1], \"errors\": [0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 5, 6, 7, 7, 7, 7]}\n"
+  },
+  {
+   "step": "load_tiebreak",
+   "arm": "tiebreak",
+   "exit": 0,
+   "seconds": 250.8,
+   "env": {},
+   "log_tail": "{\"ready\": 114, \"server_affinity\": [0, 1, 2, 3, 4, 5, 6, 7]}\n{\"requests\": 400, \"errors\": {}, \"rps\": 40.4, \"p50_ms\": 23.2, \"p90_ms\": 28.5, \"p99_ms\": 35.9, \"p99.9_ms\": 95.4, \"max_ms\": 95.4, \"concurrency\": 1}\n{\"requests\": 2400, \"errors\": {}, \"rps\": 107.5, \"p50_ms\": 71.7, \"p90_ms\": 90.2, \"p99_ms\": 118.7, \"p99.9_ms\": 127.5, \"max_ms\": 169.7, \"concurrency\": 8}\n{\"requests\": 3200, \"errors\": {}, \"rps\": 99.8, \"p50_ms\": 104.1, \"p90_ms\": 340.7, \"p99_ms\": 629.8, \"p99.9_ms\": 780.7, \"max_ms\": 840.1, \"concurrency\": 16}\n{\"requests\": 3190, \"errors\": {\"503\": 10}, \"rps\": 101.6, \"p50_ms\": 118.9, \"p90_ms\": 757.6, \"p99_ms\": 1869.4, \"p99.9_ms\": 2045.4, \"max_ms\": 2062.2, \"concurrency\": 32}\n{\"tiebreak_pass\": 0, \"answered\": [92, 95, 99, 101, 100, 96, 98, 97, 97, 93, 96, 96, 95, 92, 94, 95], \"errors\": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}\n{\"tiebreak_pass\": 1, \"answered\": [91, 93, 91, 88, 91, 89, 87, 88, 89, 89, 91, 87, 88, 89, 88, 87], \"errors\": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}\n"
+  },
+  {
+   "step": "load_fast",
+   "arm": "fast",
+   "exit": 0,
+   "seconds": 245.3,
+   "env": {},
+   "log_tail": "{\"ready\": 144, \"server_affinity\": [0, 1, 2, 3, 4, 5, 6, 7]}\n{\"requests\": 400, \"errors\": {}, \"rps\": 63.0, \"p50_ms\": 14.9, \"p90_ms\": 17.8, \"p99_ms\": 22.9, \"p99.9_ms\": 41.4, \"max_ms\": 41.4, \"concurrency\": 1}\n{\"requests\": 2400, \"errors\": {}, \"rps\": 168.3, \"p50_ms\": 46.8, \"p90_ms\": 48.5, \"p99_ms\": 50.8, \"p99.9_ms\": 90.6, \"max_ms\": 92.3, \"concurrency\": 8}\n{\"requests\": 3200, \"errors\": {}, \"rps\": 157.7, \"p50_ms\": 78.3, \"p90_ms\": 185.6, \"p99_ms\": 294.4, \"p99.9_ms\": 374.6, \"max_ms\": 401.4, \"concurrency\": 16}\n{\"requests\": 3200, \"errors\": {}, \"rps\": 156.3, \"p50_ms\": 88.5, \"p90_ms\": 492.2, \"p99_ms\": 1021.2, \"p99.9_ms\": 1320.9, \"max_ms\": 1432.6, \"concurrency\": 32}\n{\"tiebreak_pass\": 0, \"answered\": [153, 148, 155, 149, 148, 145, 144, 150, 148, 148, 146, 151, 150, 144, 145, 147], \"errors\": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}\n{\"tiebreak_pass\": 1, \"answered\": [136, 135, 142, 142, 137, 139, 141, 141, 136, 138, 144, 138, 141, 136, 141, 134], \"errors\": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}\n"
+  }
+ ]
+}

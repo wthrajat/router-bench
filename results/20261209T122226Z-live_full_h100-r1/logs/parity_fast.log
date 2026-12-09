@@ -1,0 +1,44 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 854.45it/s]
+/opt/rt/fast/python/lib/python3.12/site-packages/fla/ops/nsa/naive.py:19: ImportWarning: Flash Attention is not installed. Please install it via `pip install flash-attn --no-build-isolation`
+  warnings.warn(
+/opt/rt/fast/python/lib/python3.12/site-packages/fla/ops/nsa/parallel.py:25: ImportWarning: Flash Attention is not installed. Please install it via `pip install flash-attn --no-build-isolation`
+  warnings.warn(
+Loading weights:   0%|          | 0/458 [00:00<?, ?it/s]Loading weights: 100%|██████████| 458/458 [00:00<00:00, 17344.98it/s]
+[transformers] [1mQwen3_5ForConditionalGeneration LOAD REPORT[0m from: /__modal/volumes/vo-vkioq3UbpMlTeL65a6llyd/hf/models--Qwen--Qwen3.5-2B/snapshots/15852e8c16360a2fea060d615a32b45270f8a8fc
+Key                                                                                             | Status     |  | 
+------------------------------------------------------------------------------------------------+------------+--+-
+model.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.norm.weight        | UNEXPECTED |  | 
+model.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.in_proj_qkv.weight | UNEXPECTED |  | 
+model.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.in_proj_b.weight   | UNEXPECTED |  | 
+model.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.conv1d.weight      | UNEXPECTED |  | 
+model.language_model.layers.{12...23}.mlp.down_proj.weight                                      | UNEXPECTED |  | 
+model.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.in_proj_z.weight   | UNEXPECTED |  | 
+model.language_model.layers.{12...23}.post_attention_layernorm.weight                           | UNEXPECTED |  | 
+model.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.out_proj.weight    | UNEXPECTED |  | 
+model.language_model.layers.{12...23}.mlp.up_proj.weight                                        | UNEXPECTED |  | 
+model.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.in_proj_a.weight   | UNEXPECTED |  | 
+model.language_model.layers.{12...23}.input_layernorm.weight                                    | UNEXPECTED |  | 
+model.language_model.layers.{12...23}.mlp.gate_proj.weight                                      | UNEXPECTED |  | 
+model.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.dt_bias            | UNEXPECTED |  | 
+model.language_model.layers.{15, 19, 23}.self_attn.k_proj.weight                                | UNEXPECTED |  | 
+model.language_model.layers.{15, 19, 23}.self_attn.k_norm.weight                                | UNEXPECTED |  | 
+model.language_model.layers.{15, 19, 23}.self_attn.q_norm.weight                                | UNEXPECTED |  | 
+model.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.A_log              | UNEXPECTED |  | 
+model.language_model.layers.{15, 19, 23}.self_attn.q_proj.weight                                | UNEXPECTED |  | 
+model.language_model.layers.{15, 19, 23}.self_attn.v_proj.weight                                | UNEXPECTED |  | 
+model.language_model.layers.{15, 19, 23}.self_attn.o_proj.weight                                | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+test_all_prompts_through_the_batcher (test_gpu_parity.FeatureParityTests.test_all_prompts_through_the_batcher) ... /opt/rt/fast/python/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+ok
+test_each_prompt_alone (test_gpu_parity.FeatureParityTests.test_each_prompt_alone) ... ok
+test_runtime_logits_match_the_trainers_end_to_end (test_gpu_parity.FeatureParityTests.test_runtime_logits_match_the_trainers_end_to_end)
+The recipe's fitted head (fixtures/head_parity.json) on the runtime's own backbone ... ok
+test_token_ids_match_the_recipe (test_gpu_parity.FeatureParityTests.test_token_ids_match_the_recipe) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 9.566s
+
+OK

@@ -1,7 +1,13 @@
 # router-bench
 
 A measured study of where Gradiated's `router-1` spends its time, and four changes that keep its
-features identical while cutting the GPU time and energy per request.
+features the same while cutting the forward 3.5x on B300 and 2.6x on H100 for one 1,024-token
+request, measured the way Gradiated runs it. Results: `RESULTS.md`.
+
+The changes, ported into their code, are on a fork:
+[wthrajat/gradiated](https://github.com/wthrajat/gradiated), branch `router-1-faster` (four
+changes plus the queue fix; `ROUTER_FAST_FORWARD=off` keeps the stock forward) and branch
+`batcher-tie-break` (the queue fix alone).
 
 `router-1` is Qwen3.5-2B cut after layer 12 plus a small head per router (a customer can have several routers). It runs in front of
 every routed request. The runtime is in
@@ -30,8 +36,13 @@ redistributes it.
 | `harness/fair_queue.py` | Round 2: other queueing rules for their batcher (`ROUTER_SCHEDULER`: `age_tie`, `sfq`) |
 | `harness/scheduler_sim.py` | Round 2: virtual-clock simulation of the batcher, calibrated from the B300 records |
 | `harness/summarize_sweeps.py` | Round 2: tables from the sweep results |
+| `harness/live_check.py` | Live check: their image, bundle build, entrypoint settings, 8 CPUs / 48 GiB, their scripts, no wrapper |
+| `harness/live_bundle.py` | Live check: lays out each version's bundle from its own Dockerfile and runs its build checks |
+| `harness/live_load.py` | Live check: load with http_bench.py's own client in 4 processes, server pinned to 8 CPUs |
+| `harness/live_tiebreak.py` | Live check: the tie-break pattern with http_bench.py's own client in one process |
+| `harness/summarize_live.py` | Live check: per-host and across-host summaries (`results/live/`) |
 
-## The variants (`ROUTER_VARIANT`, comma-separated)
+## The variants (`ROUTER_VARIANT` in the harness, `ROUTER_FAST_FORWARD` on the fork)
 
 - `nomask`: run right-padded batches without the padding mask. Padding sits after each
   sequence's last token, and every layer is causal, so real tokens never see it.
@@ -57,6 +68,13 @@ uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python torch==2
 modal run harness/modal_app.py::download
 modal run --detach harness/modal_app.py::main --phase smoke2      # L4, short
 modal run --detach harness/modal_app.py::main --phase phase4      # H100
+
+# Live check (their image and bundle, no wrapper): build/live/<version> is a git archive of
+# product/inference for main, batcher-tie-break and router-1-faster
+modal run harness/live_check.py::main --gpu l4 --count 1 --plan dry
+modal run --detach harness/live_check.py::main --gpu b300 --count 3 --plan full
+modal run --detach harness/live_check.py::main --gpu load_b300 --count 3 --plan load
+modal run harness/live_check.py::fetch --run-ids RUN_ID[,RUN_ID...]
 
 # Round 2: HTTP sweeps and queueing rules
 modal run --detach harness/modal_app.py::main --phase sweep_l4                   # dry run, L4

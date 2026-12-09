@@ -1,0 +1,32 @@
+{
+ "run_id": "20261209T132845Z-live_load_dry_load_l4-r0",
+ "plan": "load_dry",
+ "first_started": 1796822961.0086458,
+ "env": {
+  "utc": "2026-12-09T13:29:21Z",
+  "gpu": "name, uuid, driver_version, memory.total [MiB], power.limit [W]\nNVIDIA L4, GPU-c139a317-b051-970c-4c60-71c9109e5186, 620.70.06, 23034 MiB, 72.00 W",
+  "cpu_model": "unknown",
+  "cpus_usable": 12,
+  "cgroup_cpu_max": "unavailable",
+  "bundle_python": "3.12.13 2.15.0+cu132 13.2 5.23.0 3.9.0 0.6.0",
+  "gpu_uuid": "GPU-c139a317-b051-970c-4c60-71c9109e5186"
+ },
+ "steps": [
+  {
+   "step": "load_main",
+   "arm": "main",
+   "exit": 1,
+   "seconds": 161.3,
+   "env": {},
+   "log_tail": "Traceback (most recent call last):\n  File \"/tools/live_load.py\", line 188, in <module>\n    main()\n  File \"/tools/live_load.py\", line 137, in main\n    report[\"server_affinity\"] = Path(f\"/proc/{process.pid}/status\").read_text().split(\"Cpus_allowed_list:\")[1].split()[0]\n                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\nIndexError: list index out of range\n"
+  },
+  {
+   "step": "load_fast",
+   "arm": "fast",
+   "exit": 1,
+   "seconds": 241.0,
+   "env": {},
+   "log_tail": "Traceback (most recent call last):\n  File \"/tools/live_load.py\", line 188, in <module>\n    main()\n  File \"/tools/live_load.py\", line 137, in main\n    report[\"server_affinity\"] = Path(f\"/proc/{process.pid}/status\").read_text().split(\"Cpus_allowed_list:\")[1].split()[0]\n                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\nIndexError: list index out of range\n"
+  }
+ ]
+}

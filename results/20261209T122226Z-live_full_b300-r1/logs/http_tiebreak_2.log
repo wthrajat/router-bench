@@ -1,0 +1,10 @@
+ready in 14s
+{"concurrency": 1, "requests": 64, "errors": {}, "p50_ms": 27.8, "p99_ms": 30.2, "mean_tokens": 1229, "rps": 36.8, "prompt": "1k"}
+{"concurrency": 8, "requests": 64, "errors": {}, "p50_ms": 76.7, "p99_ms": 129.0, "mean_tokens": 1228, "rps": 100.1, "prompt": "1k"}
+{"concurrency": 32, "requests": 256, "errors": {}, "p50_ms": 321.2, "p99_ms": 1720.4, "mean_tokens": 1229, "rps": 66.7, "prompt": "1k"}
+{"concurrency": 128, "requests": 1024, "errors": {}, "p50_ms": 1599.7, "p99_ms": 9302.3, "mean_tokens": 1229, "rps": 54.8, "prompt": "1k"}
+{"concurrency": 1, "requests": 48, "errors": {}, "p50_ms": 34.6, "p99_ms": 35.9, "mean_tokens": 4854, "rps": 28.1, "prompt": "4k"}
+{"concurrency": 8, "requests": 48, "errors": {}, "p50_ms": 63.1, "p99_ms": 701.4, "mean_tokens": 4848, "rps": 45.9, "prompt": "4k"}
+{"concurrency": 32, "requests": 128, "errors": {}, "p50_ms": 394.7, "p99_ms": 2581.2, "mean_tokens": 4850, "rps": 44.3, "prompt": "4k"}
+{"concurrency": 128, "requests": 512, "errors": {}, "p50_ms": 2023.1, "p99_ms": 10184.6, "mean_tokens": 4851, "rps": 43.8, "prompt": "4k"}
+{"light_alone": {"concurrency": 1, "requests": 40, "errors": {}, "p50_ms": 22.7, "p99_ms": 24.5, "mean_tokens": 1229, "rps": 42.9}, "light_during_flood": {"concurrency": 1, "requests": 40, "errors": {}, "p50_ms": 2353.2, "p99_ms": 8127.7, "mean_tokens": 1229, "rps": 0.3}, "heavy_flood": {"concurrency": 128, "requests": 5907, "errors": {}, "p50_ms": 1919.5, "p99_ms": 11784.4, "mean_tokens": 4852, "rps": 45.8}}

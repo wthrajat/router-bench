@@ -1,0 +1,44 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 792.07it/s]
+Loading weights:   0%|          | 0/458 [00:00<?, ?it/s]Loading weights: 100%|██████████| 458/458 [00:00<00:00, 12009.57it/s]
+[transformers] [1mQwen3_5ForConditionalGeneration LOAD REPORT[0m from: /__modal/volumes/vo-vkioq3UbpMlTeL65a6llyd/hf/models--Qwen--Qwen3.5-2B/snapshots/15852e8c16360a2fea060d615a32b45270f8a8fc
+Key                                                                                             | Status     |  | 
+------------------------------------------------------------------------------------------------+------------+--+-
+model.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.norm.weight        | UNEXPECTED |  | 
+model.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.in_proj_qkv.weight | UNEXPECTED |  | 
+model.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.in_proj_b.weight   | UNEXPECTED |  | 
+model.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.conv1d.weight      | UNEXPECTED |  | 
+model.language_model.layers.{12...23}.mlp.down_proj.weight                                      | UNEXPECTED |  | 
+model.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.in_proj_z.weight   | UNEXPECTED |  | 
+model.language_model.layers.{12...23}.post_attention_layernorm.weight                           | UNEXPECTED |  | 
+model.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.out_proj.weight    | UNEXPECTED |  | 
+model.language_model.layers.{12...23}.mlp.up_proj.weight                                        | UNEXPECTED |  | 
+model.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.in_proj_a.weight   | UNEXPECTED |  | 
+model.language_model.layers.{12...23}.input_layernorm.weight                                    | UNEXPECTED |  | 
+model.language_model.layers.{12...23}.mlp.gate_proj.weight                                      | UNEXPECTED |  | 
+model.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.dt_bias            | UNEXPECTED |  | 
+model.language_model.layers.{15, 19, 23}.self_attn.k_proj.weight                                | UNEXPECTED |  | 
+model.language_model.layers.{15, 19, 23}.self_attn.k_norm.weight                                | UNEXPECTED |  | 
+model.language_model.layers.{15, 19, 23}.self_attn.q_norm.weight                                | UNEXPECTED |  | 
+model.language_model.layers.{12, 13, 14, 16, 17, 18, 20, 21, 22}.linear_attn.A_log              | UNEXPECTED |  | 
+model.language_model.layers.{15, 19, 23}.self_attn.q_proj.weight                                | UNEXPECTED |  | 
+model.language_model.layers.{15, 19, 23}.self_attn.v_proj.weight                                | UNEXPECTED |  | 
+model.language_model.layers.{15, 19, 23}.self_attn.o_proj.weight                                | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+{"layer": 12, "load_s": 4.8, "hidden": 2048, "mem_gib": 2.23}
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+/opt/rt/fast/python/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+{"batch": 1, "tokens": 128, "first_ms": 1699.7, "p50_ms": 12.63, "min_ms": 12.53, "tok_per_s": 10136}
+{"batch": 1, "tokens": 512, "first_ms": 60.3, "p50_ms": 12.73, "min_ms": 12.65, "tok_per_s": 40227}
+{"batch": 1, "tokens": 1024, "first_ms": 55.9, "p50_ms": 12.58, "min_ms": 12.53, "tok_per_s": 81406}
+{"batch": 1, "tokens": 2048, "first_ms": 56.3, "p50_ms": 12.71, "min_ms": 12.67, "tok_per_s": 161080}
+{"batch": 1, "tokens": 4096, "first_ms": 58.0, "p50_ms": 14.08, "min_ms": 14.05, "tok_per_s": 290963}
+{"batch": 1, "tokens": 8192, "first_ms": 67.4, "p50_ms": 26.27, "min_ms": 26.24, "tok_per_s": 311883}
+{"batch": 8, "tokens": 1024, "first_ms": 64.0, "p50_ms": 28.04, "min_ms": 28.01, "tok_per_s": 292171}
+{"batch": 32, "tokens": 1024, "first_ms": 153.6, "p50_ms": 107.98, "min_ms": 107.9, "tok_per_s": 303472}
+{"batch": 64, "tokens": 1024, "first_ms": 219.1, "p50_ms": 215.02, "min_ms": 214.62, "tok_per_s": 304794}
+{"batch": 8, "tokens": 4096, "first_ms": 124.8, "p50_ms": 108.55, "min_ms": 108.5, "tok_per_s": 301872}
+{"batch": 16, "tokens": 4096, "first_ms": 216.6, "p50_ms": 216.1, "min_ms": 215.4, "tok_per_s": 303269}
+{"layer": 12, "new_shape_first_ms": 1444.0, "peak_mem_gib": 6.89}

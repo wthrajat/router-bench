@@ -1,0 +1,210 @@
+{
+ "server_cpus": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "client_cpus": [
+  8,
+  9,
+  10,
+  11
+ ],
+ "clients": 4,
+ "ready_seconds": 144,
+ "server_affinity": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "tails": [
+  {
+   "requests": 400,
+   "errors": {},
+   "rps": 63.0,
+   "p50_ms": 14.9,
+   "p90_ms": 17.8,
+   "p99_ms": 22.9,
+   "p99.9_ms": 41.4,
+   "max_ms": 41.4,
+   "concurrency": 1
+  },
+  {
+   "requests": 2400,
+   "errors": {},
+   "rps": 168.3,
+   "p50_ms": 46.8,
+   "p90_ms": 48.5,
+   "p99_ms": 50.8,
+   "p99.9_ms": 90.6,
+   "max_ms": 92.3,
+   "concurrency": 8
+  },
+  {
+   "requests": 3200,
+   "errors": {},
+   "rps": 157.7,
+   "p50_ms": 78.3,
+   "p90_ms": 185.6,
+   "p99_ms": 294.4,
+   "p99.9_ms": 374.6,
+   "max_ms": 401.4,
+   "concurrency": 16
+  },
+  {
+   "requests": 3200,
+   "errors": {},
+   "rps": 156.3,
+   "p50_ms": 88.5,
+   "p90_ms": 492.2,
+   "p99_ms": 1021.2,
+   "p99.9_ms": 1320.9,
+   "max_ms": 1432.6,
+   "concurrency": 32
+  }
+ ],
+ "tiebreak": [
+  [
+   {
+    "answered": 153,
+    "errors": {}
+   },
+   {
+    "answered": 148,
+    "errors": {}
+   },
+   {
+    "answered": 155,
+    "errors": {}
+   },
+   {
+    "answered": 149,
+    "errors": {}
+   },
+   {
+    "answered": 148,
+    "errors": {}
+   },
+   {
+    "answered": 145,
+    "errors": {}
+   },
+   {
+    "answered": 144,
+    "errors": {}
+   },
+   {
+    "answered": 150,
+    "errors": {}
+   },
+   {
+    "answered": 148,
+    "errors": {}
+   },
+   {
+    "answered": 148,
+    "errors": {}
+   },
+   {
+    "answered": 146,
+    "errors": {}
+   },
+   {
+    "answered": 151,
+    "errors": {}
+   },
+   {
+    "answered": 150,
+    "errors": {}
+   },
+   {
+    "answered": 144,
+    "errors": {}
+   },
+   {
+    "answered": 145,
+    "errors": {}
+   },
+   {
+    "answered": 147,
+    "errors": {}
+   }
+  ],
+  [
+   {
+    "answered": 136,
+    "errors": {}
+   },
+   {
+    "answered": 135,
+    "errors": {}
+   },
+   {
+    "answered": 142,
+    "errors": {}
+   },
+   {
+    "answered": 142,
+    "errors": {}
+   },
+   {
+    "answered": 137,
+    "errors": {}
+   },
+   {
+    "answered": 139,
+    "errors": {}
+   },
+   {
+    "answered": 141,
+    "errors": {}
+   },
+   {
+    "answered": 141,
+    "errors": {}
+   },
+   {
+    "answered": 136,
+    "errors": {}
+   },
+   {
+    "answered": 138,
+    "errors": {}
+   },
+   {
+    "answered": 144,
+    "errors": {}
+   },
+   {
+    "answered": 138,
+    "errors": {}
+   },
+   {
+    "answered": 141,
+    "errors": {}
+   },
+   {
+    "answered": 136,
+    "errors": {}
+   },
+   {
+    "answered": 141,
+    "errors": {}
+   },
+   {
+    "answered": 134,
+    "errors": {}
+   }
+  ]
+ ]
+}
